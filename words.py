@@ -21,6 +21,7 @@ FRENCH = {
     'API address': "Adresse de l'API",
     'API key': 'Clé API',
     'Amount': 'Montant',
+    'Asked by a visitor': 'Demandé par un visiteur',
     'Attach the PDF': 'Joindre le PDF',
     'Automatic WhatsApp message': 'Message WhatsApp automatique',
     'Automatic messages': 'Messages automatiques',
@@ -124,6 +125,8 @@ FRENCH = {
     'Paid At': 'Payé le',
     'Paid with the payment link %s': 'Payée avec le lien de paiement %s',
     'Paid, but Odoo could not register the payment': "Payé, mais Odoo n'a pas pu enregistrer le paiement",
+    'Paid more than what was left to pay': "Payé plus que ce qu'il restait à régler",
+    'Paid, but the invoice is no longer confirmed': "Payé, mais la facture n'est plus confirmée",
     'Paid, but the invoice was already paid': 'Payé, mais la facture était déjà payée',
     'Partner': 'Partenaire',
     'Payment': 'Paiement',
@@ -142,6 +145,8 @@ FRENCH = {
     'Send a test message': 'Envoyer un message de test',
     'Send on WhatsApp': 'Envoyer sur WhatsApp',
     'Sending': 'En cours',
+    'Sends WhatsApp messages by hand, from an invoice, an order or a contact. The invoicing and sales users have it.':
+        "Envoie des messages WhatsApp à la main, depuis une facture, une commande ou un contact. Les utilisateurs de la facturation et des ventes l'ont.",
     'Sent': 'Envoyé',
     'Sent On': 'Envoyé le',
     'Sent automatically': 'Envoi automatique',
@@ -156,6 +161,7 @@ FRENCH = {
     'Templates': 'Modèles',
     'Templates of the official WhatsApp API': "Modèles de l'API WhatsApp officielle",
     'Test from %s: your WhatsApp messages work.': 'Test de %s : vos messages WhatsApp fonctionnent.',
+    'The API address must start with https://.': "L'adresse de l'API doit commencer par https://.",
     'The file was refused (HTTP %s).': 'Le fichier a été refusé (HTTP %s).',
     'The first message to a customer is a template approved by Meta. Add one per language: the customer gets the one in their language, or the first one.':
         'Le premier message à un client est un modèle approuvé par Meta. Ajoutez-en un par langue : le client reçoit celui de sa langue, ou le premier.',
@@ -164,6 +170,10 @@ FRENCH = {
     'The messages of Communiktor do not leave by themselves for this customer.': 'Les messages de Communiktor ne partent pas tout seuls pour ce client.',
     'The numbers of your Communiktor account. Refresh to see a new one.': 'Les numéros de votre compte Communiktor. Actualisez pour en voir un nouveau.',
     'The payment link %(code)s (%(amount)s FCFA) was paid, but this invoice was already paid.': 'Le lien de paiement %(code)s (%(amount)s FCFA) a été payé, mais cette facture était déjà payée.',
+    'The payment link %(code)s (%(amount)s FCFA) was paid, but this invoice is no longer confirmed: the payment is not registered.':
+        "Le lien de paiement %(code)s (%(amount)s FCFA) a été payé, mais cette facture n'est plus confirmée : le paiement n'est pas enregistré.",
+    'The payment link %(code)s received %(paid)s FCFA, but only %(amount)s FCFA was left to pay: the rest is not registered.':
+        "Le lien de paiement %(code)s a reçu %(paid)s FCFA, mais il ne restait que %(amount)s FCFA à régler : le surplus n'est pas enregistré.",
     'The payment link %s was paid, but Odoo could not register the payment.': "Le lien de paiement %s a été payé, mais Odoo n'a pas pu enregistrer le paiement.",
     'The sending was cut: check in WhatsApp whether the message left.': "L'envoi a été coupé : regardez dans WhatsApp si le message est parti.",
     'The template': 'Le modèle',
@@ -171,9 +181,13 @@ FRENCH = {
     'The word {payment_link} is a link the customer pays with mobile money, straight to your own account, connected once in Communiktor. The payment is then registered on the invoice.':
         'Le mot {payment_link} est un lien que le client paie par mobile money, directement sur votre propre compte, connecté une fois dans Communiktor. Le paiement est ensuite enregistré sur la facture.',
     'This document cannot be paid with a link.': 'Ce document ne peut pas être payé par lien.',
+    'This document does not exist any more.': "Ce document n'existe plus.",
     'This phone number is not valid. Write it with its country code.': "Ce numéro de téléphone n'est pas valable. Écrivez-le avec son indicatif.",
+    'This template belongs to another WhatsApp number.': "Ce modèle est celui d'un autre numéro WhatsApp.",
     'To': 'À',
     'To try it: you get the message.': 'Pour essayer : vous recevez le message.',
+    'Too many messages in an hour, asked by visitors of the shop.': "Trop de messages en une heure, demandés par des visiteurs de la boutique.",
+    'Too many messages to this number today, asked by visitors of the shop.': "Trop de messages à ce numéro aujourd'hui, demandés par des visiteurs de la boutique.",
     'Turn on an automatic message, or use the WhatsApp button of an invoice.': "Activez un message automatique, ou utilisez le bouton WhatsApp d'une facture.",
     'Value': 'Valeur',
     'Value of a WhatsApp template': "Valeur d'un modèle WhatsApp",
@@ -191,6 +205,7 @@ FRENCH = {
     'Your WhatsApp number': 'Votre numéro WhatsApp',
     'Your message': 'Votre message',
     'https://api.communiktor.com': 'https://api.communiktor.com',
+    'dear customer': 'cher client',
     '{payment_link} becomes a mobile money payment link.': '{payment_link} devient un lien de paiement mobile money.',
     '{pdf}': '{pdf}',
     'Hello {customer}, here is our quotation {number} of {total}.\nIt is valid until {valid_until}.\nAny question? Reply here. {company}':

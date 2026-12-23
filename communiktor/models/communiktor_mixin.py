@@ -1,4 +1,4 @@
-from odoo import fields, models
+from odoo import SUPERUSER_ID, fields, models
 from odoo.tools import plaintext2html
 
 
@@ -48,6 +48,19 @@ class CommuniktorMixin(models.AbstractModel):
     def _communiktor_user_field(self):
         return 'user_id'
 
+    def _communiktor_from_shop(self):
+        """:return: did the customer write this document on the website? website_sale notes which website"""
+        self.ensure_one()
+        return 'website_id' in self._fields and bool(self.sudo().website_id)
+
+    def _communiktor_by_visitor(self):
+        """:return: is the message asked by somebody from outside the company, with an account on the shop or
+        not? A scheduled action of Odoo ends the orders of those who closed the page."""
+        user = self.env.user
+        if user.id != SUPERUSER_ID:
+            return user.share
+        return self._communiktor_from_shop() and all(user.share for user in self.partner_id.sudo().user_ids)
+
     # ------------------------------------------------------------------- Sending
 
     def _communiktor_queue(self, event, kind=None):
@@ -58,11 +71,12 @@ class CommuniktorMixin(models.AbstractModel):
             return self.env['communiktor.log']
         return self.env['communiktor.log'].sudo()._plan(documents, kind or event)
 
-    def _communiktor_send(self, event, phone, name, text=None, pdf=None, line=None):
+    def _communiktor_send(self, event, phone, name, text=None, pdf=None, line=None, visitor=False):
         """Sends one message about this document, now.
 
         :param text: a text with words, instead of the one of the rule
         :param line: the template to use, for a number of the official API
+        :param visitor: was the name typed by a visitor of the shop?
         :return: (ok, message, text)
         """
         self.ensure_one()
@@ -72,6 +86,8 @@ class CommuniktorMixin(models.AbstractModel):
         api = self.env['communiktor.api']
         rules = self.env['communiktor.rule']
         words = {**document._communiktor_words(lang), 'customer': name}
+        if visitor:
+            words = document.env['communiktor.rule']._without_links(words)
         asked = ' '.join(line._texts().values()) if line else (text or '')
 
         words['payment_link'] = ''

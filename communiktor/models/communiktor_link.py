@@ -2,6 +2,7 @@ import logging
 from datetime import datetime, timedelta
 
 from odoo import api, fields, models
+from odoo.exceptions import UserError
 from odoo.tools import float_round
 
 _logger = logging.getLogger(__name__)
@@ -122,20 +123,30 @@ class CommuniktorLink(models.Model):
         move = self.move_id
         code = data.get('code') or self.code or ''
         paid_at = to_datetime(data.get('paidAt')) or fields.Datetime.now()
-        amount = min(float(data.get('amount') or self.amount), move.amount_residual)
+        paid = float(data.get('amount') or self.amount)
+        amount = min(paid, move.amount_residual)
         self.write({'paid_at': paid_at, 'next_check': False})
-        if move.state != 'posted' or move.payment_state not in ('not_paid', 'partial') or amount <= 0:
+        if move.state != 'posted':
+            self.note = self.env._("Paid, but the invoice is no longer confirmed")
+            move._communiktor_note(self.env._(
+                "The payment link %(code)s (%(amount)s FCFA) was paid, but this invoice is no longer confirmed: the payment is not registered.", code=code, amount='%d' % paid))
+            return
+        if move.payment_state in ('paid', 'in_payment', 'reversed') or amount <= 0:
             self.note = self.env._("Paid, but the invoice was already paid")
-            move._communiktor_note(self.env._("The payment link %(code)s (%(amount)s FCFA) was paid, but this invoice was already paid.", code=code, amount=data.get('amount')))
+            move._communiktor_note(self.env._("The payment link %(code)s (%(amount)s FCFA) was paid, but this invoice was already paid.", code=code, amount='%d' % paid))
             return
         journal = self.company_id.sudo().communiktor_journal_id or self.env['account.journal'].search([
             *self.env['account.journal']._check_company_domain(self.company_id), ('type', 'in', ('bank', 'cash')),
         ], limit=1)
         try:
+            if move.currency_id.name != 'XAF':
+                raise UserError(self.env._("Payment links are for invoices in CFA francs (XAF)."))
             with self.env.cr.savepoint():
                 wizard = self.env['account.payment.register'].with_context(active_model='account.move', active_ids=move.ids).create({
                     'journal_id': journal.id,
                     'amount': amount,
+                    # Without it, Odoo takes the currency of the journal: 25,000 XAF would become 25,000 EUR.
+                    'currency_id': move.currency_id.id,
                     'payment_date': fields.Date.context_today(self, paid_at),
                     'communication': f'{move.name} {code}'.strip(),
                 })
@@ -146,4 +157,9 @@ class CommuniktorLink(models.Model):
             self.note = self.env._("Paid, but Odoo could not register the payment")
             move._communiktor_note(self.env._("The payment link %s was paid, but Odoo could not register the payment.", code), str(error))
             return
+        if paid > amount:
+            self.note = self.env._("Paid more than what was left to pay")
+            move._communiktor_note(self.env._(
+                "The payment link %(code)s received %(paid)s FCFA, but only %(amount)s FCFA was left to pay: the rest is not registered.",
+                code=code, paid='%d' % paid, amount='%d' % amount))
         move._communiktor_queue('paid')

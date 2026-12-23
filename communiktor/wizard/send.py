@@ -25,9 +25,13 @@ class CommuniktorSend(models.TransientModel):
         for wizard in self:
             wizard.has_link = '{payment_link}' in (wizard.text or '')
 
-    def _document(self):
-        """The person must be allowed to read what they send."""
-        document = self.env[self.res_model].browse(self.res_id).exists()
+    @api.model
+    def _document(self, model, res_id):
+        """The person must be allowed to read what they send. It must exist: that is where the message leaves its trace."""
+        documents = self.env.get(model)
+        document = documents.browse(res_id).exists() if hasattr(documents, 'action_communiktor') else None
+        if not document:
+            raise UserError(self.env._("This document does not exist any more."))
         document.check_access('read')
         return document
 
@@ -36,7 +40,7 @@ class CommuniktorSend(models.TransientModel):
         values = super().default_get(fields_list)
         if not values.get('res_model') or not values.get('res_id'):
             return values
-        document = self.env[values['res_model']].browse(values['res_id'])
+        document = self._document(values['res_model'], values['res_id'])
         is_partner = document._name == 'res.partner'
         partner = document if is_partner else document.partner_id
         company = document.company_id or self.env.company
@@ -68,7 +72,7 @@ class CommuniktorSend(models.TransientModel):
 
     def action_send(self):
         self.ensure_one()
-        document = self._document()
+        document = self._document(self.res_model, self.res_id)
         is_partner = document._name == 'res.partner'
         partner = document if is_partner else document.partner_id
         company = document.company_id or self.env.company
@@ -85,9 +89,9 @@ class CommuniktorSend(models.TransientModel):
             ok, message = result['ok'], result['message']
         else:
             line = self.sudo().line_id if self.way == 'template' and self.line_id else None
+            if line and line.template_id.number_id != company.sudo().communiktor_number_id:
+                raise UserError(self.env._("This template belongs to another WhatsApp number."))
             ok, message, text = document._communiktor_send(self.event or 'manual', phone, name, text=self.text, pdf=self.has_pdf and self.pdf, line=line)
-        if not ok:
-            raise UserError(self.env._("Not sent: %s", message))
         self.env['communiktor.log'].sudo().create({
             'company_id': company.id,
             'res_model': document._name,
@@ -95,11 +99,21 @@ class CommuniktorSend(models.TransientModel):
             'document': document.display_name,
             'partner_id': partner.id,
             'kind': 'manual',
-            'state': 'sent',
+            'state': 'sent' if ok else 'failed',
+            'detail': False if ok else message,
             'phone': phone,
             'sent_on': fields.Datetime.now(),
         })
-        self.env['communiktor.mixin']._communiktor_note_on(document, self.env._("WhatsApp message sent to %s", '+%s' % phone), text)
+        self.env['communiktor.mixin']._communiktor_note_on(
+            document, self.env._("WhatsApp message sent to %s", '+%s' % phone) if ok
+            else self.env._("WhatsApp message not sent to %(phone)s: %(reason)s", phone='+%s' % phone, reason=message), text)
+        if not ok:
+            # Not an error: Odoo would undo everything, and forget the payment link of a message that left without an answer.
+            return {
+                'type': 'ir.actions.client',
+                'tag': 'display_notification',
+                'params': {'type': 'danger', 'sticky': True, 'message': self.env._("Not sent: %s", message)},
+            }
         return {
             'type': 'ir.actions.client',
             'tag': 'display_notification',

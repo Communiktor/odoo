@@ -24,6 +24,12 @@ Send your invoices on WhatsApp with their PDF, remind the customers who are late
 
 Odoo may run on a computer of your office: the PDF goes to Communiktor, no address has to be reachable from the internet. Payments are then found by the regular check instead of at once.
 
+## Who can send
+
+The WhatsApp button is for the users of the *Send on WhatsApp* group. The invoicing and sales users have it from the installation, and you can give it to others on their user form. To take it away, remove it from the groups that *Invoicing* or *Sales* includes, then from the users who still have it. Payment links are for the invoicing users and the administrators.
+
+With an online shop, anyone can type any number. The orders of your customers send their message, but a number gets 5 of them a day and the company sends 60 an hour at most, and a name that contains a link becomes "dear customer".
+
 ## Guide
 
 <https://docs.communiktor.com/docs/integrations/odoo>
@@ -32,6 +38,10 @@ Odoo may run on a computer of your office: the PDF goes to Communiktor, no addre
 
 The phone number, the text and the PDF of the messages you send, and the amount and number of the invoices with a payment link. They go to `api.communiktor.com`, with your API key. See the [privacy policy](https://communiktor.com/privacy-policy).
 
+## Remove it
+
+Uninstalling the module deletes its data, API key included. Delete the key in your [Communiktor dashboard](https://communiktor.com/api-keys) too: it is then worth nothing, wherever a copy of the database is.
+
 ## Development
 
 ```sh
@@ -39,7 +49,7 @@ odoo -d test -i communiktor_sale --test-enable --test-tags /communiktor,/communi
 python3 words.py   # writes the French files, stops when a text has no translation
 ```
 
-Odoo 20 keeps the access rights in one new model: `security/access.xml` loads the files the installed version knows.
+Odoo 19 sorts the groups by privilege, and Odoo 20 keeps the access rights in one new model: `security/access.xml` loads the files the installed version knows. The API address is in https, except for a test API on `localhost`.
 
 ## License
 

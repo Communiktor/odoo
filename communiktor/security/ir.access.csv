@@ -11,9 +11,13 @@ rule_value_user,communiktor.rule.value user,communiktor.rule.value,base.group_us
 rule_value_admin,communiktor.rule.value admin,communiktor.rule.value,base.group_system,crud,
 log_invoicing,communiktor.log invoicing,communiktor.log,account.group_account_invoice,r,
 log_admin,communiktor.log admin,communiktor.log,base.group_system,rd,
-link_user,communiktor.link user,communiktor.link,base.group_user,r,
-send_user,communiktor.send user,communiktor.send,base.group_user,crud,
+link_invoicing,communiktor.link invoicing,communiktor.link,account.group_account_invoice,r,
+link_admin,communiktor.link admin,communiktor.link,base.group_system,r,
+send_user,communiktor.send user,communiktor.send,group_send,crud,
 number_company_rule,WhatsApp numbers: companies of the user,communiktor.number,,crud,"[('company_id', 'in', company_ids)]"
 template_company_rule,WhatsApp templates: companies of the user,communiktor.template,,crud,"[('company_id', 'in', company_ids)]"
 log_company_rule,WhatsApp messages: companies of the user,communiktor.log,,crud,"[('company_id', 'in', company_ids)]"
 link_company_rule,Payment links: companies of the user,communiktor.link,,crud,"[('company_id', 'in', company_ids)]"
+rule_line_company_rule,Templates of the automatic messages: companies of the user,communiktor.rule.line,,crud,"[('template_id.company_id', 'in', company_ids)]"
+rule_value_company_rule,Values of the templates: companies of the user,communiktor.rule.value,,crud,"[('line_id.template_id.company_id', 'in', company_ids)]"
+send_own_rule,Messages being written: their author only,communiktor.send,,crud,"[('create_uid', '=', user.id)]"

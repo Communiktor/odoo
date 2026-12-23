@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Given once, at the installation: an update does not give back what an administrator took away. -->
+    <record id="sales_team.group_sale_salesman" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('communiktor.group_send'))]"/>
+    </record>
+</odoo>

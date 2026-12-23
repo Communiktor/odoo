@@ -11,5 +11,6 @@ rule_value_user,communiktor.rule.value user,model_communiktor_rule_value,base.gr
 rule_value_admin,communiktor.rule.value admin,model_communiktor_rule_value,base.group_system,1,1,1,1
 log_invoicing,communiktor.log invoicing,model_communiktor_log,account.group_account_invoice,1,0,0,0
 log_admin,communiktor.log admin,model_communiktor_log,base.group_system,1,0,0,1
-link_user,communiktor.link user,model_communiktor_link,base.group_user,1,0,0,0
-send_user,communiktor.send user,model_communiktor_send,base.group_user,1,1,1,1
+link_invoicing,communiktor.link invoicing,model_communiktor_link,account.group_account_invoice,1,0,0,0
+link_admin,communiktor.link admin,model_communiktor_link,base.group_system,1,0,0,0
+send_user,communiktor.send user,model_communiktor_send,group_send,1,1,1,1

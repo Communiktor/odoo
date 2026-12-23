@@ -20,4 +20,19 @@
         <field name="model_id" ref="model_communiktor_link"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_line_company_rule" model="ir.rule">
+        <field name="name">Templates of the automatic messages: companies of the user</field>
+        <field name="model_id" ref="model_communiktor_rule_line"/>
+        <field name="domain_force">[('template_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_value_company_rule" model="ir.rule">
+        <field name="name">Values of the templates: companies of the user</field>
+        <field name="model_id" ref="model_communiktor_rule_value"/>
+        <field name="domain_force">[('line_id.template_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="send_own_rule" model="ir.rule">
+        <field name="name">Messages being written: their author only</field>
+        <field name="model_id" ref="model_communiktor_send"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
 </odoo>

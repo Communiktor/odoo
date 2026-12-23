@@ -13,6 +13,9 @@ _logger = logging.getLogger(__name__)
 # Hours of the day when the reminders leave.
 FROM_HOUR = 8
 TO_HOUR = 19
+# Messages asked by the customers of the shop, who can type any number: to one number in a day, and for the company in an hour.
+VISITOR_PER_NUMBER = 5
+VISITOR_PER_HOUR = 60
 
 
 class CommuniktorLog(models.Model):
@@ -35,6 +38,7 @@ class CommuniktorLog(models.Model):
     phone = fields.Char(string='WhatsApp number')
     detail = fields.Char(string='Reason')
     sent_on = fields.Datetime()
+    visitor = fields.Boolean(string='Asked by a visitor')
 
     @api.model
     def _plan(self, documents, kind):
@@ -49,6 +53,8 @@ class CommuniktorLog(models.Model):
             'document': document.display_name,
             'partner_id': document.partner_id.id,
             'kind': kind,
+            # A reminder comes from us, and a payment is real money: only the others can be asked for nothing.
+            'visitor': kind != 'paid' and not kind.startswith('reminder') and document._communiktor_by_visitor(),
         } for document in documents if document.id not in done])
         if logs:
             self.env.ref('communiktor.cron_run').sudo()._trigger()
@@ -118,16 +124,30 @@ class CommuniktorLog(models.Model):
         phone, partner = document.partner_id._communiktor_phone(document.company_id)
         if not phone:
             return {'state': 'failed', 'detail': self.env._("No valid phone number for this customer.")}
+        refusal = self.visitor and self._too_many(phone)
+        if refusal:
+            return {'state': 'failed', 'detail': refusal}
         rule = self.env['communiktor.rule']._for(event)
         lang = document.partner_id._communiktor_lang()
         number = document.company_id.sudo().communiktor_number_id
         line = rule._line_for(number, lang) if number.kind == 'official' else None
         ok, message, text = document._communiktor_send(
-            event, phone, partner.name or document.partner_id.name, text=rule.with_context(lang=lang).text, pdf=rule.pdf, line=line or None)
+            event, phone, partner.name or document.partner_id.name, text=rule.with_context(lang=lang).text, pdf=rule.pdf, line=line or None,
+            visitor=self.visitor or document._communiktor_from_shop())
         document._communiktor_note(
             self.env._("WhatsApp message sent to %s", '+%s' % phone) if ok
             else self.env._("WhatsApp message not sent to %(phone)s: %(reason)s", phone='+%s' % phone, reason=message), text)
         return {'state': 'sent' if ok else 'failed', 'phone': phone, 'detail': False if ok else message}
+
+    def _too_many(self, phone):
+        """:return: why the message of a visitor does not leave, or an empty text. A message has its number once it was tried."""
+        now = fields.Datetime.now()
+        tried = [('visitor', '=', True), ('id', '!=', self.id)]
+        if self.search_count([*tried, ('phone', '=', phone), ('sent_on', '>', now - timedelta(days=1))]) >= VISITOR_PER_NUMBER:
+            return self.env._("Too many messages to this number today, asked by visitors of the shop.")
+        if self.search_count([*tried, ('phone', '!=', False), ('company_id', '=', self.company_id.id), ('sent_on', '>', now - timedelta(hours=1))]) >= VISITOR_PER_HOUR:
+            return self.env._("Too many messages in an hour, asked by visitors of the shop.")
+        return ''
 
     # -------------------------------------------------------------- Reminders
 

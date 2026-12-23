@@ -1,6 +1,9 @@
 from datetime import timedelta
 
-from odoo import fields, models
+from odoo import api, fields, models
+from odoo.exceptions import ValidationError
+
+from .communiktor_api import is_safe
 
 
 class ResCompany(models.Model):
@@ -18,6 +21,11 @@ class ResCompany(models.Model):
     communiktor_reminded_on = fields.Date(copy=False)
     communiktor_hook = fields.Json(groups='base.group_system', copy=False)
     communiktor_hook_secret = fields.Char(groups='base.group_system', copy=False)
+
+    @api.constrains('communiktor_url')
+    def _check_communiktor_url(self):
+        if any(company.communiktor_url and not is_safe(company.communiktor_url) for company in self.sudo()):
+            raise ValidationError(self.env._("The API address must start with https://."))
 
     def _communiktor_ready(self):
         self.ensure_one()

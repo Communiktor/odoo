@@ -1,8 +1,13 @@
 import re
+import unicodedata
 
 from odoo import api, fields, models
 
 WORDS = ['customer', 'number', 'reference', 'total', 'due', 'date', 'due_date', 'days_late', 'payment_link', 'portal_link', 'company']
+# What makes a link in WhatsApp: "evil.com", "https://", "me@evil.com". "J. Dupont" is not one.
+LINK = re.compile(r'[/:@]|\.[^\W\d_]')
+# "J.B. Kamga" is a name: a space says it, and WhatsApp makes no link of it.
+INITIAL = re.compile(r'(?<!\w)([^\W\d_])\.(?=[^\W\d_])')
 
 
 class CommuniktorRule(models.Model):
@@ -61,6 +66,23 @@ class CommuniktorRule(models.Model):
         empty = ['{%s}' % word for word, value in words.items() if not value]
         lines = [line for line in (text or '').splitlines() if not any(word in line for word in empty)]
         return self._replace('\n'.join(lines), words).strip()
+
+    @api.model
+    def _without_links(self, words):
+        """A visitor of the shop chooses the name and the number: the message must not carry their link to somebody else."""
+        def plain(text):
+            # Wide characters and invisible ones hide a link from us, not from a phone.
+            shown = ''.join(c for c in unicodedata.normalize('NFKC', text) if unicodedata.category(c) != 'Cf')
+            if not LINK.search(shown):
+                return text
+            shown = INITIAL.sub(r'\1. ', shown)
+            return '' if LINK.search(shown) else shown
+
+        return {
+            **words,
+            'customer': plain(words.get('customer') or '') or self.env._("dear customer"),
+            'reference': plain(words.get('reference') or ''),
+        }
 
     def _line_for(self, number, lang):
         """The template in the language of the customer, or the first one."""

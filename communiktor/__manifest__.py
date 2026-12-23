@@ -4,7 +4,7 @@
     'description': '''Invoices, reminders and thank-you messages on WhatsApp, with the PDF and a mobile money
 payment link. Works with a number of the WhatsApp app and with the official WhatsApp API.''',
     # Odoo adds its own series in front: the same code runs on 18.0, 19.0 and 20.0.
-    'version': '1.0.0',
+    'version': '1.0.1',
     'category': 'Accounting/Accounting',
     'author': 'Communiktor',
     'website': 'https://communiktor.com',
@@ -12,6 +12,7 @@ payment link. Works with a number of the WhatsApp app and with the official What
     'license': 'LGPL-3',
     'depends': ['account', 'phone_validation'],
     'data': [
+        'security/groups.xml',
         'security/access.xml',
         'data/rules.xml',
         'data/cron.xml',

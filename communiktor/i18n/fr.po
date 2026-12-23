@@ -53,6 +53,11 @@ msgid "Amount"
 msgstr "Montant"
 
 #. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_log__visitor
+msgid "Asked by a visitor"
+msgstr "Demandé par un visiteur"
+
+#. module: communiktor
 #: model:ir.model.fields,field_description:communiktor.field_communiktor_rule__pdf
 #: model:ir.model.fields,field_description:communiktor.field_communiktor_send__pdf
 msgid "Attach the PDF"
@@ -102,6 +107,7 @@ msgid "Code"
 msgstr "Code"
 
 #. module: communiktor
+#: model:ir.module.category,name:communiktor.module_category_communiktor
 #: model:ir.ui.menu,name:communiktor.menu_root
 #: model_terms:ir.ui.view,arch_db:communiktor.settings_form
 msgid "Communiktor"
@@ -643,6 +649,12 @@ msgstr "Payé le"
 #. module: communiktor
 #. odoo-python
 #: code:addons/communiktor/models/communiktor_link.py:0
+msgid "Paid more than what was left to pay"
+msgstr "Payé plus que ce qu'il restait à régler"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_link.py:0
 msgid "Paid with the payment link %s"
 msgstr "Payée avec le lien de paiement %s"
 
@@ -651,6 +663,12 @@ msgstr "Payée avec le lien de paiement %s"
 #: code:addons/communiktor/models/communiktor_link.py:0
 msgid "Paid, but Odoo could not register the payment"
 msgstr "Payé, mais Odoo n'a pas pu enregistrer le paiement"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_link.py:0
+msgid "Paid, but the invoice is no longer confirmed"
+msgstr "Payé, mais la facture n'est plus confirmée"
 
 #. module: communiktor
 #. odoo-python
@@ -742,6 +760,7 @@ msgstr "Envoyer un message de test"
 #: code:addons/communiktor/models/communiktor_mixin.py:0
 #: code:addons/communiktor/models/res_partner.py:0
 #: model:ir.model,name:communiktor.model_communiktor_send
+#: model:res.groups,name:communiktor.group_send
 #: model_terms:ir.ui.view,arch_db:communiktor.send_form
 msgid "Send on WhatsApp"
 msgstr "Envoyer sur WhatsApp"
@@ -750,6 +769,11 @@ msgstr "Envoyer sur WhatsApp"
 #: model:ir.model.fields.selection,name:communiktor.selection__communiktor_log__state__sending
 msgid "Sending"
 msgstr "En cours"
+
+#. module: communiktor
+#: model:res.groups,comment:communiktor.group_send
+msgid "Sends WhatsApp messages by hand, from an invoice, an order or a contact. The invoicing and sales users have it."
+msgstr "Envoie des messages WhatsApp à la main, depuis une facture, une commande ou un contact. Les utilisateurs de la facturation et des ventes l'ont."
 
 #. module: communiktor
 #: model:ir.model.fields.selection,name:communiktor.selection__communiktor_log__state__sent
@@ -830,6 +854,12 @@ msgstr "Test de %s : vos messages WhatsApp fonctionnent."
 
 #. module: communiktor
 #. odoo-python
+#: code:addons/communiktor/models/res_company.py:0
+msgid "The API address must start with https://."
+msgstr "L'adresse de l'API doit commencer par https://."
+
+#. module: communiktor
+#. odoo-python
 #: code:addons/communiktor/models/communiktor_api.py:0
 msgid "The file was refused (HTTP %s)."
 msgstr "Le fichier a été refusé (HTTP %s)."
@@ -866,8 +896,20 @@ msgstr "Les numéros de votre compte Communiktor. Actualisez pour en voir un nou
 #. module: communiktor
 #. odoo-python
 #: code:addons/communiktor/models/communiktor_link.py:0
+msgid "The payment link %(code)s (%(amount)s FCFA) was paid, but this invoice is no longer confirmed: the payment is not registered."
+msgstr "Le lien de paiement %(code)s (%(amount)s FCFA) a été payé, mais cette facture n'est plus confirmée : le paiement n'est pas enregistré."
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_link.py:0
 msgid "The payment link %(code)s (%(amount)s FCFA) was paid, but this invoice was already paid."
 msgstr "Le lien de paiement %(code)s (%(amount)s FCFA) a été payé, mais cette facture était déjà payée."
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_link.py:0
+msgid "The payment link %(code)s received %(paid)s FCFA, but only %(amount)s FCFA was left to pay: the rest is not registered."
+msgstr "Le lien de paiement %(code)s a reçu %(paid)s FCFA, mais il ne restait que %(amount)s FCFA à régler : le surplus n'est pas enregistré."
 
 #. module: communiktor
 #. odoo-python
@@ -905,8 +947,20 @@ msgstr "Ce document ne peut pas être payé par lien."
 #. module: communiktor
 #. odoo-python
 #: code:addons/communiktor/wizard/send.py:0
+msgid "This document does not exist any more."
+msgstr "Ce document n'existe plus."
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/wizard/send.py:0
 msgid "This phone number is not valid. Write it with its country code."
 msgstr "Ce numéro de téléphone n'est pas valable. Écrivez-le avec son indicatif."
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/wizard/send.py:0
+msgid "This template belongs to another WhatsApp number."
+msgstr "Ce modèle est celui d'un autre numéro WhatsApp."
 
 #. module: communiktor
 #: model:ir.model.fields,field_description:communiktor.field_communiktor_send__phone
@@ -917,6 +971,18 @@ msgstr "À"
 #: model_terms:ir.ui.view,arch_db:communiktor.settings_form
 msgid "To try it: you get the message."
 msgstr "Pour essayer : vous recevez le message."
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_log.py:0
+msgid "Too many messages in an hour, asked by visitors of the shop."
+msgstr "Trop de messages en une heure, demandés par des visiteurs de la boutique."
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_log.py:0
+msgid "Too many messages to this number today, asked by visitors of the shop."
+msgstr "Trop de messages à ce numéro aujourd'hui, demandés par des visiteurs de la boutique."
 
 #. module: communiktor
 #: model_terms:ir.actions.act_window,help:communiktor.log_action
@@ -964,6 +1030,7 @@ msgstr "Message WhatsApp"
 #. module: communiktor
 #. odoo-python
 #: code:addons/communiktor/models/communiktor_log.py:0
+#: code:addons/communiktor/wizard/send.py:0
 msgid "WhatsApp message not sent to %(phone)s: %(reason)s"
 msgstr "Message WhatsApp non envoyé au %(phone)s : %(reason)s"
 
@@ -1007,6 +1074,12 @@ msgstr "Votre numéro WhatsApp"
 #: model_terms:ir.ui.view,arch_db:communiktor.rule_form
 msgid "Your message"
 msgstr "Votre message"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_rule.py:0
+msgid "dear customer"
+msgstr "cher client"
 
 #. module: communiktor
 #: model_terms:ir.ui.view,arch_db:communiktor.settings_form

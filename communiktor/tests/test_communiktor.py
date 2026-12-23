@@ -3,14 +3,17 @@ import hmac
 import json
 import time
 from datetime import timedelta
+from unittest.mock import patch
 
+import requests
 from freezegun import freeze_time
 
 from odoo import Command, fields
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import HttpCase, tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
+from odoo.addons.communiktor.models.communiktor_api import CommuniktorApi
 
 from .common import FakeApi
 
@@ -38,6 +41,15 @@ class TestCommuniktor(AccountTestInvoicingCommon, HttpCase):
         self.company.sudo().communiktor_key = 'test-key'
         self.assertTrue(self.company._communiktor_sync())
         self.use('LINKED1')
+
+    def person(self, login, *groups):
+        field = 'group_ids' if 'group_ids' in self.env.user._fields else 'groups_id'
+        return self.env['res.users'].create({
+            'name': login, 'login': login, field: [Command.set([self.env.ref(group).id for group in groups])],
+            'company_id': self.company.id, 'company_ids': [Command.set([self.company.id])]})
+
+    def notes(self, move):
+        return ' '.join(move.message_ids.mapped('body'))
 
     def use(self, uuid):
         self.company.communiktor_number_id = self.env['communiktor.number'].search([('uuid', '=', uuid), ('company_id', '=', self.company.id)])
@@ -77,6 +89,20 @@ class TestCommuniktor(AccountTestInvoicingCommon, HttpCase):
         self.assertEqual(settings.action_communiktor_test()['params']['type'], 'success')
         self.assertEqual(self.api.sent()[-1][1]['receiver'], '237690000007')
         self.assertEqual(self.api.requests[-1][3]['headers']['X-API-KEY'], 'test-key')
+
+    def test_api_address(self):
+        for address in ('http://api.communiktor.com', 'http://localhost@evil.test', 'ftp://localhost', 'api.communiktor.com', 'https://'):
+            with self.assertRaises(ValidationError):
+                self.company.communiktor_url = address
+        for address in ('https://api.example.com', 'http://localhost:4010', 'http://127.0.0.1:4010', False):
+            self.company.communiktor_url = address
+        api = self.env['communiktor.api']
+        with patch('requests.request') as asked:
+            CommuniktorApi._request(api, 'GET', 'https://api.example.com/account')
+            self.assertIs(asked.call_args.kwargs['allow_redirects'], False)
+            with self.assertRaises(requests.RequestException):
+                CommuniktorApi._request(api, 'GET', 'http://api.example.com/account')
+            self.assertEqual(asked.call_count, 1)
 
     # ---------------------------------------------------------------- Messages
 
@@ -202,6 +228,9 @@ class TestCommuniktor(AccountTestInvoicingCommon, HttpCase):
         self.assertEqual(len(link), 1)
         self.assertEqual(self.hook(link.link, secret='wrong'), 401)
         self.assertEqual(self.hook(link.link, shift=4000), 401)
+        for stamp in ('9' * 400, '9' * 5000, '\u0661'):
+            self.assertEqual(self.url_open('/communiktor/webhook/%s' % self.company.id, data='{}', headers={
+                'X-Communiktor-Signature': f't={stamp},v1={"0" * 64}'.encode()}).status_code, 401)
         # An event is not a proof: the API says it is still unpaid.
         self.assertEqual(self.hook(link.link), 200)
         self.assertEqual(move.payment_state, 'not_paid')
@@ -231,6 +260,51 @@ class TestCommuniktor(AccountTestInvoicingCommon, HttpCase):
         self.assertFalse(second.communiktor_link_ids.payment_id)
         self.assertIn('already paid', second.communiktor_link_ids.note)
 
+    def pay(self, move, amount=None):
+        """The customer opens the link of the invoice, and pays."""
+        link = move.communiktor_link_ids
+        self.api.paid.add(link.link)
+        self.api.amounts[link.link] = amount
+        link.sudo().next_check = fields.Datetime.now() - timedelta(minutes=1)
+        self.run_jobs()
+        self.assertTrue(link.paid_at)
+        return link
+
+    def test_payment_keeps_its_currency(self):
+        self.company.communiktor_journal_id = self.env['account.journal'].create({
+            'name': 'Euros', 'code': 'EURO', 'type': 'bank', 'currency_id': self.eur.id, 'company_id': self.company.id})
+        move, changed = self.invoice(), self.invoice()
+        for one in (move, changed):
+            self.env['communiktor.link'].sudo()._get_url(one)
+        payment = self.pay(move).payment_id
+        self.assertEqual((payment.amount, payment.currency_id, payment.journal_id), (25000, self.xaf, self.company.communiktor_journal_id))
+        self.assertEqual(move.amount_residual, 0)
+        changed.button_draft()
+        changed.currency_id = self.eur
+        changed.action_post()
+        link = self.pay(changed)
+        self.assertFalse(link.payment_id)
+        self.assertIn('could not register', link.note)
+        self.assertIn('could not register', self.notes(changed))
+        self.assertEqual(changed.payment_state, 'not_paid')
+
+    def test_paid_after_a_change(self):
+        draft, canceled, partial = self.invoice(), self.invoice(), self.invoice()
+        for move in (draft, canceled, partial):
+            self.env['communiktor.link'].sudo()._get_url(move)
+        (draft | canceled).button_draft()
+        canceled.button_cancel()
+        for move in (draft, canceled):
+            link = self.pay(move)
+            self.assertIn('no longer confirmed', link.note)
+            self.assertIn('25000 FCFA', self.notes(move))
+            self.assertFalse(link.payment_id)
+        self.env['account.payment.register'].with_context(active_model='account.move', active_ids=partial.ids).create({'amount': 20000})._create_payments()
+        link = self.pay(partial, 25000)
+        self.assertEqual(link.payment_id.amount, 5000)
+        self.assertIn('the rest is not registered', self.notes(partial))
+        self.assertTrue(link.note)
+
     def test_refused_links(self):
         links = self.env['communiktor.link'].sudo()
         self.assertTrue(links._get_url(self.invoice(amount=50))[1])
@@ -258,8 +332,13 @@ class TestCommuniktor(AccountTestInvoicingCommon, HttpCase):
         self.assertTrue(body['text'].startswith('Bonjour Awa Ndiaye, https://communiktor.com/pay/'))
         self.assertEqual(self.logs(move).kind, 'manual')
         self.api.refuse = 'No credit'
-        with self.assertRaisesRegex(UserError, 'No credit'):
-            wizard.action_send()
+        shown = wizard.action_send()['params']
+        self.assertEqual(shown['type'], 'danger')
+        self.assertIn('No credit', shown['message'])
+        # The message may have left all the same: the link and the failure are kept.
+        self.assertEqual(self.logs(move, 'failed').detail, 'No credit')
+        self.assertIn('No credit', self.notes(move))
+        self.assertTrue(move.communiktor_link_ids)
         with self.assertRaises(UserError):
             wizard.write({'phone': '12'})
             wizard.action_send()
@@ -271,12 +350,73 @@ class TestCommuniktor(AccountTestInvoicingCommon, HttpCase):
 
     def test_rights(self):
         move = self.invoice()
-        groups = 'group_ids' if 'group_ids' in self.env.user._fields else 'groups_id'
-        user = self.env['res.users'].create({'name': 'Reader', 'login': 'reader', groups: [Command.set([self.env.ref('base.group_user').id])],
-                                             'company_id': self.company.id, 'company_ids': [Command.set([self.company.id])]})
+        self.env['communiktor.link'].sudo()._get_url(move)
+        values = {'res_model': 'account.move', 'res_id': move.id, 'phone': '+237690000005', 'text': 'x'}
+        reader, sender = self.person('reader', 'base.group_user'), self.person('sender', 'communiktor.group_send')
         with self.assertRaises(AccessError):
-            self.company.with_user(user).read(['communiktor_key'])
-        wizard = self.env['communiktor.send'].with_user(user).create({'res_model': 'account.move', 'res_id': move.id, 'phone': '+237690000005', 'text': 'x'})
+            self.company.with_user(reader).read(['communiktor_key'])
         with self.assertRaises(AccessError):
+            self.env['communiktor.send'].with_user(reader).create({**values, 'res_model': 'res.partner', 'res_id': self.customer.id})
+        for user in (reader, sender):
+            with self.assertRaises(AccessError):
+                self.env['communiktor.link'].with_user(user).search([]).mapped('url')
+        # The group sends what its user can read, and nothing else.
+        wizard = self.env['communiktor.send'].with_user(sender).create(values)
+        with self.assertRaises(AccessError):
+            wizard.action_send()
+        self.assertFalse(self.api.sent())
+
+    def test_who_has_the_group(self):
+        invoicing = self.person('invoicing', 'account.group_account_invoice')
+        self.assertTrue(invoicing.has_group('communiktor.group_send'))
+        move = self.invoice()
+        self.env['communiktor.link'].sudo()._get_url(move)
+        self.assertTrue(self.env['communiktor.link'].with_user(invoicing).search([('move_id', '=', move.id)]).url)
+        wizard = self.env['communiktor.send'].with_user(invoicing).with_context(**move.action_communiktor()['context']).create({'way': 'text', 'pdf': False})
+        self.assertEqual(wizard.action_send()['params']['type'], 'success')
+        self.assertEqual(len(self.api.sent()), 1)
+
+    def test_message_of_somebody_else(self):
+        first, second = self.person('first', 'account.group_account_invoice'), self.person('second', 'account.group_account_invoice')
+        wizard = self.env['communiktor.send'].with_user(first).with_context(**self.invoice().action_communiktor()['context']).create({})
+        self.assertTrue(wizard.read(['text', 'phone']))
+        wizard.phone = '+237690000008'
+        self.env.flush_all()
+        self.env.invalidate_all()
+        other = wizard.with_user(second)
+        self.assertFalse(other.search([('id', '=', wizard.id)]))
+        for attack in (lambda: other.read(['text', 'phone']), lambda: other.write({'phone': '+237690000009'}), other.action_send, other.unlink):
+            with self.assertRaises(AccessError):
+                attack()
+        self.assertFalse(self.api.sent())
+
+    def test_document_that_does_not_exist(self):
+        for model, res_id in (('res.partner', 99999999), ('res.partner', 0), ('account.move', 99999999), ('res.users', self.env.uid), ('nothing', 1)):
+            wizard = self.env['communiktor.send'].create({'res_model': model, 'res_id': res_id, 'phone': '+237690000005', 'text': 'x'})
+            with self.assertRaises(UserError):
+                wizard.action_send()
+        self.assertFalse(self.api.sent())
+
+    def test_templates_of_another_company(self):
+        self.use('OFFICIAL1')
+        rule = self.rules['invoice']
+        rule.line_ids = [Command.create({'template_id': template.id}) for template in self.company.communiktor_number_id.template_ids]
+        lines = rule.line_ids
+        stranger = self.person('stranger', 'account.group_account_invoice')
+        self.assertEqual(self.env['communiktor.rule.line'].with_user(stranger).search([]), lines)
+        elsewhere = self.env['res.company'].create({'name': 'Elsewhere'})
+        stranger.write({'company_ids': [Command.set(elsewhere.ids)], 'company_id': elsewhere.id})
+        self.env.invalidate_all()
+        for model, records in (('communiktor.rule.line', lines), ('communiktor.rule.value', lines.value_ids)):
+            self.assertTrue(records)
+            theirs = self.env[model].with_user(stranger).with_company(elsewhere)
+            self.assertFalse(theirs.search([]))
+            with self.assertRaises(AccessError):
+                theirs.browse(records.ids).read()
+        # A template chosen by hand must be one of the number that sends.
+        self.use('LINKED1')
+        wizard = self.env['communiktor.send'].create({
+            'res_model': 'account.move', 'res_id': self.invoice().id, 'phone': '+237690000005', 'way': 'template', 'line_id': lines[0].id})
+        with self.assertRaises(UserError):
             wizard.action_send()
         self.assertFalse(self.api.sent())

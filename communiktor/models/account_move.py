@@ -6,7 +6,7 @@ class AccountMove(models.Model):
     _name = 'account.move'
     _inherit = ['account.move', 'communiktor.mixin']
 
-    communiktor_link_ids = fields.One2many('communiktor.link', 'move_id')
+    communiktor_link_ids = fields.One2many('communiktor.link', 'move_id', groups='account.group_account_invoice,base.group_system')
 
     def _post(self, soft=True):
         posted = super()._post(soft)

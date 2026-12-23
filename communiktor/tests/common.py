@@ -32,6 +32,7 @@ class FakeApi:
     def __init__(self):
         self.requests = []
         self.paid = set()
+        self.amounts = {}
         self.refuse = None
 
     def __call__(self, api, method, url, timeout=None, **kwargs):
@@ -55,7 +56,8 @@ class FakeApi:
             return Answer({'link': link, 'code': link.upper(), 'url': 'https://communiktor.com/pay/' + link.upper(), 'expiresAt': '2099-01-01T00:00:00.000Z'})
         if path == '/payment-links':
             paid = body['link'] in self.paid
-            return Answer({'status': 'paid' if paid else 'pending', 'code': body['link'].upper(), 'paidAt': '2026-12-01T10:00:00.000Z' if paid else None})
+            return Answer({'status': 'paid' if paid else 'pending', 'code': body['link'].upper(), 'paidAt': '2026-12-01T10:00:00.000Z' if paid else None,
+                           'amount': self.amounts.get(body['link'])})
         if self.refuse and path.startswith('/messages'):
             return Answer(None, 402, self.refuse)
         return Answer({})

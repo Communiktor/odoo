@@ -15,7 +15,7 @@ class Communiktor(http.Controller):
         """Called by Communiktor when a payment link is paid."""
         raw = request.httprequest.get_data()
         company = request.env['res.company'].sudo().browse(company_id).exists()
-        signature = re.fullmatch(r't=(\d+),v1=([0-9a-f]{64})', request.httprequest.headers.get('X-Communiktor-Signature', ''))
+        signature = re.fullmatch(r't=([0-9]{1,12}),v1=([0-9a-f]{64})', request.httprequest.headers.get('X-Communiktor-Signature', ''))
         secret = company.communiktor_hook_secret if company else ''
         if not secret or not signature or abs(time.time() - int(signature[1])) > 300:
             return self._answer({'message': 'Wrong signature'}, 401)

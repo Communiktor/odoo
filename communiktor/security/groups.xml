@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="group_send" model="res.groups">
+        <field name="name">Send on WhatsApp</field>
+        <field name="comment">Sends WhatsApp messages by hand, from an invoice, an order or a contact. The invoicing and sales users have it.</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <!-- Given once, at the installation: an update does not give back what an administrator took away. -->
+    <record id="account.group_account_invoice" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_send'))]"/>
+    </record>
+</odoo>
