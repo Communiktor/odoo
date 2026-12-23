@@ -171,6 +171,11 @@ msgid "Communiktor error"
 msgstr "Erreur Communiktor"
 
 #. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "Communiktor is an online service. Once connected, what you send goes to it: the phone number, the text and the PDF of the messages, the name of the document or of the contact, and the number and amount of the invoices with a payment link."
+msgstr "Communiktor est un service en ligne. Une fois connecté, ce que vous envoyez lui parvient : le numéro de téléphone, le texte et le PDF des messages, le nom du document ou du contact, ainsi que le numéro et le montant des factures avec un lien de paiement."
+
+#. module: communiktor
 #: model:ir.actions.server,name:communiktor.cron_run_ir_actions_server
 msgid "Communiktor: WhatsApp messages and payment links"
 msgstr "Communiktor : messages WhatsApp et liens de paiement"
@@ -713,6 +718,11 @@ msgstr "Les liens de paiement vont de 100 à 5 000 000 FCFA."
 #: model:ir.model.fields,field_description:communiktor.field_communiktor_number__phone
 msgid "Phone"
 msgstr "Téléphone"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "Privacy policy"
+msgstr "Politique de confidentialité"
 
 #. module: communiktor
 #: model:ir.model.fields,field_description:communiktor.field_communiktor_log__detail

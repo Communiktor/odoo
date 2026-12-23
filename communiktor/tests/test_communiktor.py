@@ -15,7 +15,7 @@ from odoo.tests import HttpCase, tagged
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 from odoo.addons.communiktor.models.communiktor_api import CommuniktorApi
 
-from .common import FakeApi
+from .common import FakeApi, in_english
 
 
 @tagged('post_install', '-at_install')
@@ -24,6 +24,7 @@ class TestCommuniktor(AccountTestInvoicingCommon, HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env = in_english(cls.env)
         groups = 'group_ids' if 'group_ids' in cls.env.user._fields else 'groups_id'
         cls.env.user.write({groups: [Command.link(cls.env.ref('base.group_system').id)]})
         cls.company = cls.company_data['company']

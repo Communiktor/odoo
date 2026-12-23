@@ -9,16 +9,16 @@ Send your invoices on WhatsApp with their PDF, remind the customers who are late
 - Works with a number of the WhatsApp app and with the official WhatsApp API and its templates.
 - Every message is kept in the discussion of the document.
 
-| Folder | For |
-| --- | --- |
-| `communiktor` | Invoices, reminders, payments, contacts |
-| `communiktor_sale` | Quotations and orders. Installs by itself when the Sales app is there |
+| Folder | Name in Odoo | For |
+| --- | --- | --- |
+| `communiktor` | Invoices on WhatsApp | Invoices, reminders, payments, contacts |
+| `communiktor_sale` | Quotations on WhatsApp | Quotations and orders. Installs by itself when the Sales app is there |
 
 ## Install
 
 1. Put both folders in the addons path of your Odoo (on Odoo.sh, in your repository). Odoo Online does not take modules from outside.
 2. Restart Odoo, turn on the developer mode, then *Apps > Update Apps List*.
-3. Install **Communiktor**, and open *Communiktor > Settings*.
+3. Search for `communiktor`, install **Invoices on WhatsApp**, and open *Communiktor > Settings*.
 4. Paste an API key from your [Communiktor dashboard](https://communiktor.com/api-keys), click *Connect*, and choose the number the messages leave from.
 5. Turn on the messages you want in *Communiktor > Automatic messages*.
 
@@ -36,7 +36,7 @@ With an online shop, anyone can type any number. The orders of your customers se
 
 ## What leaves your Odoo
 
-The phone number, the text and the PDF of the messages you send, and the amount and number of the invoices with a payment link. They go to `api.communiktor.com`, with your API key. See the [privacy policy](https://communiktor.com/privacy-policy).
+The phone number, the text and the PDF of the messages you send, the name of the document or of the contact, and the amount and number of the invoices with a payment link. They go to `api.communiktor.com`, with your API key, and nothing leaves before you connect. When you use payment links, the address of your Odoo goes too, to tell it about the payments. See the [privacy policy](https://communiktor.com/privacy-policy).
 
 ## Remove it
 

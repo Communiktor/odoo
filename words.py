@@ -43,6 +43,8 @@ FRENCH = {
     'Communiktor did not answer. Try again in a moment.': "Communiktor n'a pas répondu. Réessayez dans un instant.",
     'Communiktor error': 'Erreur Communiktor',
     'Communiktor: WhatsApp messages and payment links': 'Communiktor : messages WhatsApp et liens de paiement',
+    'Communiktor is an online service. Once connected, what you send goes to it: the phone number, the text and the PDF of the messages, the name of the document or of the contact, and the number and amount of the invoices with a payment link.':
+        "Communiktor est un service en ligne. Une fois connecté, ce que vous envoyez lui parvient : le numéro de téléphone, le texte et le PDF des messages, le nom du document ou du contact, ainsi que le numéro et le montant des factures avec un lien de paiement.",
     'Companies': 'Sociétés',
     'Company': 'Société',
     'Company currency name': 'Devise de la société',
@@ -202,6 +204,7 @@ FRENCH = {
     'WhatsApp template approved by Meta': 'Modèle WhatsApp approuvé par Meta',
     'Words': 'Mots',
     'Words you can use:': 'Mots utilisables :',
+    'Privacy policy': 'Politique de confidentialité',
     'Your WhatsApp number': 'Votre numéro WhatsApp',
     'Your message': 'Votre message',
     'https://api.communiktor.com': 'https://api.communiktor.com',

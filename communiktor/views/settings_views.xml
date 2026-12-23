@@ -10,6 +10,7 @@
                     <block title="Communiktor account" id="communiktor_account">
                         <setting string="API key" help="Create an API key in your Communiktor dashboard, paste it here, then connect.">
                             <field name="communiktor_key" password="True" placeholder="API key"/>
+                            <div class="text-muted mt8">Communiktor is an online service. Once connected, what you send goes to it: the phone number, the text and the PDF of the messages, the name of the document or of the contact, and the number and amount of the invoices with a payment link. <a href="https://communiktor.com/privacy-policy" target="_blank" rel="noopener">Privacy policy</a></div>
                             <div class="mt8">
                                 <button name="action_communiktor_sync" type="object" string="Connect" class="btn-primary" noSaveDialog="true" invisible="communiktor_account"/>
                                 <button name="action_communiktor_sync" type="object" string="Refresh" class="btn-secondary" noSaveDialog="true" invisible="not communiktor_account"/>

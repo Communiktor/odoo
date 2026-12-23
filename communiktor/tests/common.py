@@ -26,6 +26,13 @@ TEMPLATES = [{
 } for language, body in (('fr', 'Bonjour {{1}}, voici votre facture {{2}}.'), ('en', 'Hello {{1}}, here is your invoice {{2}}.'))]
 
 
+def in_english(env):
+    """The notes are written in the language of the reader: the tests look for the English words, whatever the database speaks."""
+    env['res.lang']._activate_lang('en_US')
+    (env['res.users'].sudo().with_context(active_test=False).search([]).partner_id | env['res.company'].sudo().search([]).partner_id).lang = 'en_US'
+    return env(context={**env.context, 'lang': 'en_US'})
+
+
 class FakeApi:
     """What api.communiktor.com answers, and everything it was asked."""
 

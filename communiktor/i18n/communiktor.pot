@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 09:29+0000\n"
-"PO-Revision-Date: 2026-12-23 09:29+0000\n"
+"POT-Creation-Date: 2026-12-23 14:41+0000\n"
+"PO-Revision-Date: 2026-12-23 14:41+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -175,6 +175,15 @@ msgstr ""
 #: model:ir.model.fields,field_description:communiktor.field_res_company__communiktor_error
 #: model:ir.model.fields,field_description:communiktor.field_res_config_settings__communiktor_error
 msgid "Communiktor error"
+msgstr ""
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid ""
+"Communiktor is an online service. Once connected, what you send goes to it: "
+"the phone number, the text and the PDF of the messages, the name of the "
+"document or of the contact, and the number and amount of the invoices with a"
+" payment link."
 msgstr ""
 
 #. module: communiktor
@@ -722,6 +731,11 @@ msgstr ""
 #. module: communiktor
 #: model:ir.model.fields,field_description:communiktor.field_communiktor_number__phone
 msgid "Phone"
+msgstr ""
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "Privacy policy"
 msgstr ""
 
 #. module: communiktor

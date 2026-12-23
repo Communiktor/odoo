@@ -7,7 +7,7 @@
             <list create="0" delete="0">
                 <field name="name"/>
                 <field name="enabled" widget="boolean_toggle"/>
-                <field name="pdf"/>
+                <field name="pdf" width="140px"/>
                 <field name="text"/>
             </list>
         </field>

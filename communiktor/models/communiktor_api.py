@@ -31,7 +31,7 @@ class CommuniktorApi(models.AbstractModel):
             response = self._request(
                 method,
                 (company.communiktor_url or URL).rstrip('/') + path,
-                headers={'X-API-KEY': company.communiktor_key, 'Accept': 'application/json', 'User-Agent': 'Communiktor-Odoo/1.0.1'},
+                headers={'X-API-KEY': company.communiktor_key, 'Accept': 'application/json', 'User-Agent': 'Communiktor-Odoo/1.0.2'},
                 **{'params' if method == 'GET' else 'json': data},
             )
             answer = response.json()

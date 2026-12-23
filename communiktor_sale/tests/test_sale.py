@@ -3,7 +3,7 @@ from datetime import timedelta
 from odoo import Command, fields
 from odoo.tests import HttpCase, tagged
 
-from odoo.addons.communiktor.tests.common import FakeApi
+from odoo.addons.communiktor.tests.common import FakeApi, in_english
 
 
 @tagged('post_install', '-at_install')
@@ -11,6 +11,7 @@ class TestCommuniktorSale(HttpCase):
 
     def setUp(self):
         super().setUp()
+        self.env = in_english(self.env)
         self.api = FakeApi().install(self)
         self.company = self.env.company
         self.company.communiktor_key = 'test-key'
