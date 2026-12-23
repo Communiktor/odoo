@@ -1,0 +1,1024 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* communiktor
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/res_company.py:0
+msgid "%(team)s, credit: %(credit)s FCFA"
+msgstr "%(team)s, crédit : %(credit)s FCFA"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/wizard/send.py:0
+msgid "(payment link)"
+msgstr "(lien de paiement)"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.rule_form
+msgid "<br/>A line about something the document does not have, such as a payment link, is left out."
+msgstr "<br/>Une ligne qui parle de ce que le document n'a pas, comme un lien de paiement, est retirée."
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.partner_form
+msgid "<span class=\"o_stat_text\">WhatsApp</span>"
+msgstr "<span class=\"o_stat_text\">WhatsApp</span>"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.send_form
+msgid "A text only reaches a customer who wrote to you in the last 24 hours."
+msgstr "Un texte n'arrive qu'au client qui vous a écrit dans les dernières 24 heures."
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "API address"
+msgstr "Adresse de l'API"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "API key"
+msgstr "Clé API"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__amount
+msgid "Amount"
+msgstr "Montant"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule__pdf
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_send__pdf
+msgid "Attach the PDF"
+msgstr "Joindre le PDF"
+
+#. module: communiktor
+#: model:ir.model,name:communiktor.model_communiktor_rule
+msgid "Automatic WhatsApp message"
+msgstr "Message WhatsApp automatique"
+
+#. module: communiktor
+#: model:ir.actions.act_window,name:communiktor.rule_action
+#: model:ir.ui.menu,name:communiktor.menu_rules
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "Automatic messages"
+msgstr "Messages automatiques"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_line__body
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_template__body
+msgid "Body"
+msgstr "Texte"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.send_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: communiktor
+#: model:ir.model.fields.selection,name:communiktor.selection__communiktor_log__state__canceled
+msgid "Canceled"
+msgstr "Annulé"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__checks
+msgid "Checks"
+msgstr "Vérifications"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "Choose what leaves by itself, and write your texts."
+msgstr "Choisissez ce qui part tout seul, et écrivez vos textes."
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__code
+msgid "Code"
+msgstr "Code"
+
+#. module: communiktor
+#: model:ir.ui.menu,name:communiktor.menu_root
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "Communiktor"
+msgstr "Communiktor"
+
+#. module: communiktor
+#: model:ir.model,name:communiktor.model_communiktor_api
+msgid "Communiktor API"
+msgstr "API Communiktor"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_res_company__communiktor_url
+#: model:ir.model.fields,field_description:communiktor.field_res_config_settings__communiktor_url
+msgid "Communiktor API address"
+msgstr "Adresse de l'API Communiktor"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_res_company__communiktor_key
+#: model:ir.model.fields,field_description:communiktor.field_res_config_settings__communiktor_key
+msgid "Communiktor API key"
+msgstr "Clé API Communiktor"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_res_company__communiktor_hook
+msgid "Communiktor Hook"
+msgstr "Webhook Communiktor"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_res_company__communiktor_hook_secret
+msgid "Communiktor Hook Secret"
+msgstr "Secret du webhook Communiktor"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_account_bank_statement_line__communiktor_link_ids
+#: model:ir.model.fields,field_description:communiktor.field_account_move__communiktor_link_ids
+msgid "Communiktor Link"
+msgstr "Liens Communiktor"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_res_company__communiktor_reminded_on
+msgid "Communiktor Reminded On"
+msgstr "Dernières relances Communiktor"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_res_company__communiktor_account
+#: model:ir.model.fields,field_description:communiktor.field_res_config_settings__communiktor_account
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "Communiktor account"
+msgstr "Compte Communiktor"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_api.py:0
+msgid "Communiktor did not answer. Try again in a moment."
+msgstr "Communiktor n'a pas répondu. Réessayez dans un instant."
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_res_company__communiktor_error
+#: model:ir.model.fields,field_description:communiktor.field_res_config_settings__communiktor_error
+msgid "Communiktor error"
+msgstr "Erreur Communiktor"
+
+#. module: communiktor
+#: model:ir.actions.server,name:communiktor.cron_run_ir_actions_server
+msgid "Communiktor: WhatsApp messages and payment links"
+msgstr "Communiktor : messages WhatsApp et liens de paiement"
+
+#. module: communiktor
+#: model:ir.model,name:communiktor.model_res_company
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__company_id
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_log__company_id
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_number__company_id
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_line__company_id
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_template__company_id
+msgid "Company"
+msgstr "Société"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_res_config_settings__communiktor_currency
+msgid "Company currency name"
+msgstr "Devise de la société"
+
+#. module: communiktor
+#: model:ir.model,name:communiktor.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "Connect"
+msgstr "Connecter"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/wizard/send.py:0
+msgid "Connect your Communiktor account and choose a number first, in Settings, Communiktor."
+msgstr "Connectez d'abord votre compte Communiktor et choisissez un numéro, dans Paramètres, Communiktor."
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/res_config_settings.py:0
+msgid "Connect your Communiktor account and choose a number first."
+msgstr "Connectez d'abord votre compte Communiktor et choisissez un numéro."
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "Connected:"
+msgstr "Connecté :"
+
+#. module: communiktor
+#: model:ir.model,name:communiktor.model_res_partner
+msgid "Contact"
+msgstr "Contact"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "Create an API key in your Communiktor dashboard, paste it here, then connect."
+msgstr "Créez une clé API dans votre console Communiktor, collez-la ici, puis connectez."
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__create_uid
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_log__create_uid
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_number__create_uid
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule__create_uid
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_line__create_uid
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_value__create_uid
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_send__create_uid
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_template__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__create_date
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_log__create_date
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_number__create_date
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule__create_date
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_line__create_date
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_value__create_date
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_send__create_date
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_template__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__currency_id
+msgid "Currency"
+msgstr "Devise"
+
+#. module: communiktor
+#: model:ir.model.fields,help:communiktor.field_res_config_settings__communiktor_currency
+msgid "Currency Code (ISO 4217)"
+msgstr "Code de la devise (ISO 4217)"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_log__partner_id
+msgid "Customer"
+msgstr "Client"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_template__data
+msgid "Data"
+msgstr "Données"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.link_list
+#: model_terms:ir.ui.view,arch_db:communiktor.log_list
+msgid "Date"
+msgstr "Date"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule__days
+msgid "Days after the due date"
+msgstr "Jours après l'échéance"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__display_name
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_log__display_name
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_number__display_name
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule__display_name
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_line__display_name
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_value__display_name
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_send__display_name
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_template__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_log__document
+msgid "Document"
+msgstr "Document"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_log__res_id
+msgid "Document id"
+msgstr "Identifiant du document"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_log__res_model
+msgid "Document model"
+msgstr "Modèle du document"
+
+#. module: communiktor
+#: model:ir.model,name:communiktor.model_communiktor_mixin
+msgid "Document sent on WhatsApp"
+msgstr "Document envoyé sur WhatsApp"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule__event
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_send__event
+msgid "Event"
+msgstr "Événement"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__expires_at
+msgid "Expires At"
+msgstr "Expire le"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/res_config_settings.py:0
+msgid "Fill in your WhatsApp number with its country code first."
+msgstr "Indiquez d'abord votre numéro WhatsApp avec son indicatif."
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "First bank journal"
+msgstr "Premier journal de banque"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_send__has_link
+msgid "Has Link"
+msgstr "Avec lien"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_send__has_pdf
+msgid "Has Pdf"
+msgstr "Avec PDF"
+
+#. module: communiktor
+#: model:communiktor.rule,text:communiktor.rule_invoice
+msgid ""
+"Hello {customer}, here is your invoice {number} of {total}, to pay by {due_date}.\n"
+"Pay with mobile money: {payment_link}\n"
+"Thank you! {company}"
+msgstr ""
+"Bonjour {customer}, voici votre facture {number} de {total}, à régler avant le {due_date}.\n"
+"Payer par mobile money : {payment_link}\n"
+"Merci de votre confiance. {company}"
+
+#. module: communiktor
+#: model:communiktor.rule,text:communiktor.rule_reminder
+msgid ""
+"Hello {customer}, unless we are mistaken, invoice {number} was due on {due_date} and {due} is still to pay.\n"
+"Pay with mobile money: {payment_link}\n"
+"If it is already done, please ignore this message. {company}"
+msgstr ""
+"Bonjour {customer}, sauf erreur de notre part, la facture {number} est échue depuis le {due_date} et il reste {due} à régler.\n"
+"Payer par mobile money : {payment_link}\n"
+"Si c'est déjà fait, ne tenez pas compte de ce message. {company}"
+
+#. module: communiktor
+#: model:communiktor.rule,text:communiktor.rule_paid
+msgid "Hello {customer}, we received your payment of invoice {number}. Thank you! {company}"
+msgstr "Bonjour {customer}, nous avons bien reçu votre règlement de la facture {number}. Merci ! {company}"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__id
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_log__id
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_number__id
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule__id
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_line__id
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_value__id
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_send__id
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_template__id
+msgid "ID"
+msgstr "ID"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__link
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_number__uuid
+msgid "Identifier"
+msgstr "Identifiant"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__instance
+msgid "Instance"
+msgstr "Numéro utilisé"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__move_id
+msgid "Invoice"
+msgstr "Facture"
+
+#. module: communiktor
+#: model:communiktor.rule,name:communiktor.rule_paid
+#: model:ir.model.fields.selection,name:communiktor.selection__communiktor_rule__event__paid
+msgid "Invoice paid"
+msgstr "Facture payée"
+
+#. module: communiktor
+#: model:ir.model.fields,help:communiktor.field_communiktor_rule__since
+msgid "Invoices that were late before this date get no reminder."
+msgstr "Les factures en retard avant cette date n'ont pas de relance."
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "Journal"
+msgstr "Journal"
+
+#. module: communiktor
+#: model:ir.model,name:communiktor.model_account_move
+msgid "Journal Entry"
+msgstr "Pièce comptable"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_res_company__communiktor_journal_id
+#: model:ir.model.fields,field_description:communiktor.field_res_config_settings__communiktor_journal_id
+msgid "Journal of the mobile money payments"
+msgstr "Journal des paiements mobile money"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_value__key
+msgid "Key"
+msgstr "Clé"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_log__kind
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_number__kind
+#: model:ir.model.fields,field_description:communiktor.field_res_config_settings__communiktor_kind
+msgid "Kind"
+msgstr "Type"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_value__label
+msgid "Label"
+msgstr "Libellé"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_template__language
+msgid "Language"
+msgstr "Langue"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__write_uid
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_log__write_uid
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_number__write_uid
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule__write_uid
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_line__write_uid
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_value__write_uid
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_send__write_uid
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_template__write_uid
+msgid "Last Updated by"
+msgstr "Mis à jour par"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__write_date
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_log__write_date
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_number__write_date
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule__write_date
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_line__write_date
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_value__write_date
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_send__write_date
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_template__write_date
+msgid "Last Updated on"
+msgstr "Mis à jour le"
+
+#. module: communiktor
+#: model:communiktor.rule,name:communiktor.rule_reminder
+#: model:ir.model.fields.selection,name:communiktor.selection__communiktor_rule__event__reminder
+msgid "Late invoice"
+msgstr "Facture en retard"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "Leave it empty, unless Communiktor gave you another one."
+msgstr "Laissez vide, sauf si Communiktor vous en a donné une autre."
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_value__line_id
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_send__line_id
+msgid "Line"
+msgstr "Ligne"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__url
+msgid "Link"
+msgstr "Lien"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule__text
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_send__text
+msgid "Message"
+msgstr "Message"
+
+#. module: communiktor
+#: model:ir.actions.act_window,name:communiktor.log_action
+#: model:ir.ui.menu,name:communiktor.menu_logs
+msgid "Messages"
+msgstr "Messages"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "Messages and payments"
+msgstr "Messages et paiements"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_res_company__communiktor_number_id
+#: model:ir.model.fields,field_description:communiktor.field_res_config_settings__communiktor_number_id
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "Messages leave from"
+msgstr "Les messages partent de"
+
+#. module: communiktor
+#: model:ir.model,name:communiktor.model_communiktor_link
+msgid "Mobile money payment link"
+msgstr "Lien de paiement mobile money"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "Mobile money payment links"
+msgstr "Liens de paiement mobile money"
+
+#. module: communiktor
+#: model:ir.model.fields.selection,name:communiktor.selection__communiktor_send__way__text
+msgid "My own text"
+msgstr "Mon propre texte"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_number__name
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule__name
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_template__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: communiktor
+#: model:communiktor.rule,name:communiktor.rule_invoice
+#: model:ir.model.fields.selection,name:communiktor.selection__communiktor_rule__event__invoice
+msgid "New invoice"
+msgstr "Nouvelle facture"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__next_check
+msgid "Next Check"
+msgstr "Prochaine vérification"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_api.py:0
+msgid "No Communiktor API key"
+msgstr "Pas de clé API Communiktor"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_res_partner__communiktor_off
+#: model:ir.model.fields,field_description:communiktor.field_res_users__communiktor_off
+msgid "No automatic WhatsApp message"
+msgstr "Pas de message WhatsApp automatique"
+
+#. module: communiktor
+#: model_terms:ir.actions.act_window,help:communiktor.log_action
+msgid "No message yet"
+msgstr "Aucun message pour l'instant"
+
+#. module: communiktor
+#: model_terms:ir.actions.act_window,help:communiktor.link_action
+msgid "No payment link yet"
+msgstr "Aucun lien de paiement pour l'instant"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_log.py:0
+msgid "No valid phone number for this customer."
+msgstr "Pas de numéro de téléphone valable pour ce client."
+
+#. module: communiktor
+#: model:ir.model.fields.selection,name:communiktor.selection__communiktor_log__state__failed
+#: model_terms:ir.ui.view,arch_db:communiktor.log_search
+msgid "Not sent"
+msgstr "Non envoyé"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_log.py:0
+msgid "Not sent on %(date)s: %(reason)s"
+msgstr "Non envoyé le %(date)s : %(reason)s"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/wizard/send.py:0
+msgid "Not sent: %s"
+msgstr "Non envoyé : %s"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__note
+msgid "Note"
+msgstr "Note"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__number_id
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_template__number_id
+msgid "Number"
+msgstr "Numéro"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_mixin.py:0
+msgid "Odoo could not make the PDF."
+msgstr "Odoo n'a pas pu créer le PDF."
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule__official
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_send__official
+msgid "Official"
+msgstr "Officiel"
+
+#. module: communiktor
+#: model:ir.model.fields.selection,name:communiktor.selection__communiktor_number__kind__official
+msgid "Official WhatsApp API"
+msgstr "API WhatsApp officielle"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.send_form
+msgid "On the official WhatsApp API, a text only reaches a customer who wrote to you in the last 24 hours. For the others, add a template to the automatic message."
+msgstr "Avec l'API WhatsApp officielle, un texte n'arrive qu'au client qui vous a écrit dans les dernières 24 heures. Pour les autres, ajoutez un modèle au message automatique."
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "Open the dashboard"
+msgstr "Ouvrir la console"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__paid_at
+msgid "Paid At"
+msgstr "Payé le"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_link.py:0
+msgid "Paid with the payment link %s"
+msgstr "Payée avec le lien de paiement %s"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_link.py:0
+msgid "Paid, but Odoo could not register the payment"
+msgstr "Payé, mais Odoo n'a pas pu enregistrer le paiement"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_link.py:0
+msgid "Paid, but the invoice was already paid"
+msgstr "Payé, mais la facture était déjà payée"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__partner_id
+msgid "Partner"
+msgstr "Partenaire"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_link__payment_id
+msgid "Payment"
+msgstr "Paiement"
+
+#. module: communiktor
+#: model:ir.actions.act_window,name:communiktor.link_action
+#: model:ir.ui.menu,name:communiktor.menu_links
+msgid "Payment links"
+msgstr "Liens de paiement"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_link.py:0
+msgid "Payment links are for invoices in CFA francs (XAF)."
+msgstr "Les liens de paiement sont pour les factures en francs CFA (XAF)."
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "Payment links are for invoices in CFA francs of Central Africa (XAF)."
+msgstr "Les liens de paiement sont pour les factures en francs CFA d'Afrique centrale (XAF)."
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_link.py:0
+msgid "Payment links go from 100 to 5,000,000 FCFA."
+msgstr "Les liens de paiement vont de 100 à 5 000 000 FCFA."
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_number__phone
+msgid "Phone"
+msgstr "Téléphone"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_log__detail
+msgid "Reason"
+msgstr "Raison"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "Refresh"
+msgstr "Actualiser"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_value__required
+msgid "Required"
+msgstr "Obligatoire"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_send__res_id
+msgid "Res"
+msgstr "Document"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_send__res_model
+msgid "Res Model"
+msgstr "Modèle du document"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_line__rule_id
+msgid "Rule"
+msgstr "Message automatique"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_send__way
+#: model_terms:ir.ui.view,arch_db:communiktor.send_form
+msgid "Send"
+msgstr "Envoyer"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "Send a test message"
+msgstr "Envoyer un message de test"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_mixin.py:0
+#: code:addons/communiktor/models/res_partner.py:0
+#: model:ir.model,name:communiktor.model_communiktor_send
+#: model_terms:ir.ui.view,arch_db:communiktor.send_form
+msgid "Send on WhatsApp"
+msgstr "Envoyer sur WhatsApp"
+
+#. module: communiktor
+#: model:ir.model.fields.selection,name:communiktor.selection__communiktor_log__state__sending
+msgid "Sending"
+msgstr "En cours"
+
+#. module: communiktor
+#: model:ir.model.fields.selection,name:communiktor.selection__communiktor_log__state__sent
+#: model_terms:ir.ui.view,arch_db:communiktor.log_search
+msgid "Sent"
+msgstr "Envoyé"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_log__sent_on
+msgid "Sent On"
+msgstr "Envoyé le"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule__enabled
+msgid "Sent automatically"
+msgstr "Envoi automatique"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_log.py:0
+msgid "Sent on %(date)s to %(phone)s"
+msgstr "Envoyé le %(date)s au %(phone)s"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/res_config_settings.py:0
+msgid "Sent. Check your WhatsApp."
+msgstr "Envoyé. Regardez votre WhatsApp."
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule__sequence
+msgid "Sequence"
+msgstr "Séquence"
+
+#. module: communiktor
+#: model:ir.actions.act_window,name:communiktor.settings_action
+#: model:ir.ui.menu,name:communiktor.menu_settings
+msgid "Settings"
+msgstr "Paramètres"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule__since
+msgid "Since"
+msgstr "Depuis"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_log__state
+msgid "State"
+msgstr "État"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_number__template_ids
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_line__template_id
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_send__preview
+msgid "Template"
+msgstr "Modèle"
+
+#. module: communiktor
+#: model:ir.model,name:communiktor.model_communiktor_rule_line
+msgid "Template of an automatic WhatsApp message"
+msgstr "Modèle d'un message WhatsApp automatique"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule__line_ids
+msgid "Templates"
+msgstr "Modèles"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.rule_form
+msgid "Templates of the official WhatsApp API"
+msgstr "Modèles de l'API WhatsApp officielle"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/res_config_settings.py:0
+msgid "Test from %s: your WhatsApp messages work."
+msgstr "Test de %s : vos messages WhatsApp fonctionnent."
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_api.py:0
+msgid "The file was refused (HTTP %s)."
+msgstr "Le fichier a été refusé (HTTP %s)."
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.rule_form
+msgid "The first message to a customer is a template approved by Meta. Add one per language: the customer gets the one in their language, or the first one."
+msgstr "Le premier message à un client est un modèle approuvé par Meta. Ajoutez-en un par langue : le client reçoit celui de sa langue, ou le premier."
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_mixin.py:0
+#: code:addons/communiktor/wizard/send.py:0
+msgid "The message is empty."
+msgstr "Le message est vide."
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_log.py:0
+msgid "The message leaves in a moment"
+msgstr "Le message part dans un instant"
+
+#. module: communiktor
+#: model:ir.model.fields,help:communiktor.field_res_partner__communiktor_off
+#: model:ir.model.fields,help:communiktor.field_res_users__communiktor_off
+msgid "The messages of Communiktor do not leave by themselves for this customer."
+msgstr "Les messages de Communiktor ne partent pas tout seuls pour ce client."
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "The numbers of your Communiktor account. Refresh to see a new one."
+msgstr "Les numéros de votre compte Communiktor. Actualisez pour en voir un nouveau."
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_link.py:0
+msgid "The payment link %(code)s (%(amount)s FCFA) was paid, but this invoice was already paid."
+msgstr "Le lien de paiement %(code)s (%(amount)s FCFA) a été payé, mais cette facture était déjà payée."
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_link.py:0
+msgid "The payment link %s was paid, but Odoo could not register the payment."
+msgstr "Le lien de paiement %s a été payé, mais Odoo n'a pas pu enregistrer le paiement."
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_log.py:0
+msgid "The sending was cut: check in WhatsApp whether the message left."
+msgstr "L'envoi a été coupé : regardez dans WhatsApp si le message est parti."
+
+#. module: communiktor
+#: model:ir.model.fields.selection,name:communiktor.selection__communiktor_send__way__template
+msgid "The template"
+msgstr "Le modèle"
+
+#. module: communiktor
+#: model_terms:ir.actions.act_window,help:communiktor.link_action
+msgid "The word {payment_link} in a message becomes a link the customer pays with mobile money."
+msgstr "Le mot {payment_link} dans un message devient un lien que le client paie par mobile money."
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "The word {payment_link} is a link the customer pays with mobile money, straight to your own account, connected once in Communiktor. The payment is then registered on the invoice."
+msgstr "Le mot {payment_link} est un lien que le client paie par mobile money, directement sur votre propre compte, connecté une fois dans Communiktor. Le paiement est ensuite enregistré sur la facture."
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_link.py:0
+msgid "This document cannot be paid with a link."
+msgstr "Ce document ne peut pas être payé par lien."
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/wizard/send.py:0
+msgid "This phone number is not valid. Write it with its country code."
+msgstr "Ce numéro de téléphone n'est pas valable. Écrivez-le avec son indicatif."
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_send__phone
+msgid "To"
+msgstr "À"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "To try it: you get the message."
+msgstr "Pour essayer : vous recevez le message."
+
+#. module: communiktor
+#: model_terms:ir.actions.act_window,help:communiktor.log_action
+msgid "Turn on an automatic message, or use the WhatsApp button of an invoice."
+msgstr "Activez un message automatique, ou utilisez le bouton WhatsApp d'une facture."
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_value__value
+msgid "Value"
+msgstr "Valeur"
+
+#. module: communiktor
+#: model:ir.model,name:communiktor.model_communiktor_rule_value
+msgid "Value of a WhatsApp template"
+msgstr "Valeur d'un modèle WhatsApp"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_line__value_ids
+msgid "Values"
+msgstr "Valeurs"
+
+#. module: communiktor
+#: model:ir.model.fields.selection,name:communiktor.selection__communiktor_log__state__waiting
+msgid "Waiting"
+msgstr "En attente"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_account_bank_statement_line__communiktor_status
+#: model:ir.model.fields,field_description:communiktor.field_account_move__communiktor_status
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_mixin__communiktor_status
+#: model_terms:ir.ui.view,arch_db:communiktor.invoice_form
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#. module: communiktor
+#: model:ir.model.fields.selection,name:communiktor.selection__communiktor_number__kind__linked
+msgid "WhatsApp app"
+msgstr "Application WhatsApp"
+
+#. module: communiktor
+#: model:ir.model,name:communiktor.model_communiktor_log
+msgid "WhatsApp message"
+msgstr "Message WhatsApp"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_log.py:0
+msgid "WhatsApp message not sent to %(phone)s: %(reason)s"
+msgstr "Message WhatsApp non envoyé au %(phone)s : %(reason)s"
+
+#. module: communiktor
+#. odoo-python
+#: code:addons/communiktor/models/communiktor_log.py:0
+#: code:addons/communiktor/wizard/send.py:0
+msgid "WhatsApp message sent to %s"
+msgstr "Message WhatsApp envoyé au %s"
+
+#. module: communiktor
+#: model:ir.model,name:communiktor.model_communiktor_number
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_log__phone
+msgid "WhatsApp number"
+msgstr "Numéro WhatsApp"
+
+#. module: communiktor
+#: model:ir.model,name:communiktor.model_communiktor_template
+msgid "WhatsApp template approved by Meta"
+msgstr "Modèle WhatsApp approuvé par Meta"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule__words
+#: model:ir.model.fields,field_description:communiktor.field_communiktor_rule_line__words
+msgid "Words"
+msgstr "Mots"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.rule_form
+msgid "Words you can use:"
+msgstr "Mots utilisables :"
+
+#. module: communiktor
+#: model:ir.model.fields,field_description:communiktor.field_res_company__communiktor_phone
+#: model:ir.model.fields,field_description:communiktor.field_res_config_settings__communiktor_phone
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "Your WhatsApp number"
+msgstr "Votre numéro WhatsApp"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.rule_form
+msgid "Your message"
+msgstr "Votre message"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.settings_form
+msgid "https://api.communiktor.com"
+msgstr "https://api.communiktor.com"
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.send_form
+msgid "{payment_link} becomes a mobile money payment link."
+msgstr "{payment_link} devient un lien de paiement mobile money."
+
+#. module: communiktor
+#: model_terms:ir.ui.view,arch_db:communiktor.rule_form
+msgid "{pdf}"
+msgstr "{pdf}"

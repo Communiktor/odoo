@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="rule_quotation" model="communiktor.rule">
+        <field name="name">Quotation sent</field>
+        <field name="event">quotation</field>
+        <field name="sequence">40</field>
+        <field name="pdf" eval="True"/>
+        <field name="text">Hello {customer}, here is our quotation {number} of {total}.
+It is valid until {valid_until}.
+Any question? Reply here. {company}</field>
+    </record>
+    <record id="rule_order" model="communiktor.rule">
+        <field name="name">Order confirmed</field>
+        <field name="event">order</field>
+        <field name="sequence">50</field>
+        <field name="pdf" eval="True"/>
+        <field name="text">Hello {customer}, your order {number} of {total} is confirmed. {company}</field>
+    </record>
+</odoo>

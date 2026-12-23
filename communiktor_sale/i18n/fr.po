@@ -1,0 +1,60 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* communiktor_sale
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: communiktor_sale
+#: model:ir.model,name:communiktor_sale.model_communiktor_rule
+msgid "Automatic WhatsApp message"
+msgstr "Message WhatsApp automatique"
+
+#. module: communiktor_sale
+#: model:ir.model.fields,field_description:communiktor_sale.field_communiktor_rule__event
+msgid "Event"
+msgstr "Événement"
+
+#. module: communiktor_sale
+#: model:communiktor.rule,text:communiktor_sale.rule_quotation
+msgid ""
+"Hello {customer}, here is our quotation {number} of {total}.\n"
+"It is valid until {valid_until}.\n"
+"Any question? Reply here. {company}"
+msgstr ""
+"Bonjour {customer}, voici notre devis {number} de {total}.\n"
+"Il est valable jusqu'au {valid_until}.\n"
+"Une question ? Répondez ici. {company}"
+
+#. module: communiktor_sale
+#: model:communiktor.rule,text:communiktor_sale.rule_order
+msgid "Hello {customer}, your order {number} of {total} is confirmed. {company}"
+msgstr "Bonjour {customer}, votre commande {number} de {total} est bien enregistrée. {company}"
+
+#. module: communiktor_sale
+#: model:communiktor.rule,name:communiktor_sale.rule_order
+#: model:ir.model.fields.selection,name:communiktor_sale.selection__communiktor_rule__event__order
+msgid "Order confirmed"
+msgstr "Commande confirmée"
+
+#. module: communiktor_sale
+#: model:communiktor.rule,name:communiktor_sale.rule_quotation
+#: model:ir.model.fields.selection,name:communiktor_sale.selection__communiktor_rule__event__quotation
+msgid "Quotation sent"
+msgstr "Devis envoyé"
+
+#. module: communiktor_sale
+#: model:ir.model,name:communiktor_sale.model_sale_order
+msgid "Sales Order"
+msgstr "Bon de commande"
+
+#. module: communiktor_sale
+#: model:ir.model.fields,field_description:communiktor_sale.field_sale_order__communiktor_status
+#: model_terms:ir.ui.view,arch_db:communiktor_sale.order_form
+msgid "WhatsApp"
+msgstr "WhatsApp"

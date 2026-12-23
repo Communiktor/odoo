@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="log_list" model="ir.ui.view">
+        <field name="name">communiktor.log.list</field>
+        <field name="model">communiktor.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" action="action_open_document" type="object">
+                <field name="create_date" string="Date" widget="datetime"/>
+                <field name="document"/>
+                <field name="partner_id"/>
+                <field name="phone"/>
+                <field name="state" widget="badge" decoration-success="state == 'sent'" decoration-danger="state == 'failed'" decoration-info="state in ('waiting', 'sending')"/>
+                <field name="detail"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="log_search" model="ir.ui.view">
+        <field name="name">communiktor.log.search</field>
+        <field name="model">communiktor.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="document"/>
+                <field name="partner_id"/>
+                <field name="phone"/>
+                <filter name="failed" string="Not sent" domain="[('state', '=', 'failed')]"/>
+                <filter name="sent" string="Sent" domain="[('state', '=', 'sent')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="log_action" model="ir.actions.act_window">
+        <field name="name">Messages</field>
+        <field name="res_model">communiktor.log</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No message yet</p>
+            <p>Turn on an automatic message, or use the WhatsApp button of an invoice.</p>
+        </field>
+    </record>
+</odoo>

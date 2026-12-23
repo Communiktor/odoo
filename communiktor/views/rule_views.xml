@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_list" model="ir.ui.view">
+        <field name="name">communiktor.rule.list</field>
+        <field name="model">communiktor.rule</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <field name="name"/>
+                <field name="enabled" widget="boolean_toggle"/>
+                <field name="pdf"/>
+                <field name="text"/>
+            </list>
+        </field>
+    </record>
+    <record id="rule_form" model="ir.ui.view">
+        <field name="name">communiktor.rule.form</field>
+        <field name="model">communiktor.rule</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <sheet>
+                    <field name="event" invisible="1"/>
+                    <field name="official" invisible="1"/>
+                    <h1><field name="name"/></h1>
+                    <group>
+                        <group>
+                            <field name="enabled" widget="boolean_toggle"/>
+                            <field name="pdf"/>
+                        </group>
+                        <group>
+                            <field name="days" invisible="event != 'reminder'" required="event == 'reminder'"/>
+                            <field name="since" invisible="event != 'reminder' or not enabled"/>
+                        </group>
+                    </group>
+                    <field name="text" placeholder="Your message"/>
+                    <p class="text-muted">
+                        Words you can use: <field name="words" class="oe_inline"/>
+                        <br/>A line about something the document does not have, such as a payment link, is left out.
+                    </p>
+                    <div invisible="not official">
+                        <separator string="Templates of the official WhatsApp API"/>
+                        <p class="text-muted">The first message to a customer is a template approved by Meta. Add one per language: the customer gets the one in their language, or the first one.</p>
+                        <field name="line_ids" context="{'default_event': event}">
+                            <list>
+                                <field name="template_id"/>
+                                <field name="body"/>
+                            </list>
+                            <form>
+                                <group>
+                                    <field name="template_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="body" readonly="1"/>
+                                </group>
+                                <field name="value_ids">
+                                    <list editable="bottom" create="0" delete="0">
+                                        <field name="key" column_invisible="1"/>
+                                        <field name="required" column_invisible="1"/>
+                                        <field name="label" readonly="1" force_save="1"/>
+                                        <field name="value" required="required"/>
+                                    </list>
+                                </field>
+                                <p class="text-muted">Words you can use: <field name="words" class="oe_inline"/> {pdf}</p>
+                            </form>
+                        </field>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="rule_action" model="ir.actions.act_window">
+        <field name="name">Automatic messages</field>
+        <field name="res_model">communiktor.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

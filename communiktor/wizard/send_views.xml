@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="send_form" model="ir.ui.view">
+        <field name="name">communiktor.send.form</field>
+        <field name="model">communiktor.send</field>
+        <field name="arch" type="xml">
+            <form string="Send on WhatsApp">
+                <field name="res_model" invisible="1"/>
+                <field name="res_id" invisible="1"/>
+                <field name="event" invisible="1"/>
+                <field name="official" invisible="1"/>
+                <field name="line_id" invisible="1"/>
+                <field name="has_pdf" invisible="1"/>
+                <field name="has_link" invisible="1"/>
+                <div class="alert alert-info" role="alert" invisible="not official or line_id">
+                    On the official WhatsApp API, a text only reaches a customer who wrote to you in the last 24 hours. For the others, add a template to the automatic message.
+                </div>
+                <group>
+                    <field name="phone" placeholder="+237 690 00 00 00"/>
+                    <field name="way" widget="radio" invisible="not line_id"/>
+                    <field name="preview" invisible="way != 'template'"/>
+                </group>
+                <p class="text-muted" invisible="not line_id or way != 'text'">A text only reaches a customer who wrote to you in the last 24 hours.</p>
+                <group invisible="way != 'text'">
+                    <field name="text" required="way == 'text'"/>
+                    <field name="pdf" invisible="not has_pdf"/>
+                </group>
+                <p class="text-muted" invisible="way != 'text' or not has_link">{payment_link} becomes a mobile money payment link.</p>
+                <footer>
+                    <button name="action_send" type="object" string="Send" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

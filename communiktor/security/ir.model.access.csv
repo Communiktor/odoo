@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+number_user,communiktor.number user,model_communiktor_number,base.group_user,1,0,0,0
+number_admin,communiktor.number admin,model_communiktor_number,base.group_system,1,1,1,1
+template_user,communiktor.template user,model_communiktor_template,base.group_user,1,0,0,0
+template_admin,communiktor.template admin,model_communiktor_template,base.group_system,1,1,1,1
+rule_user,communiktor.rule user,model_communiktor_rule,base.group_user,1,0,0,0
+rule_admin,communiktor.rule admin,model_communiktor_rule,base.group_system,1,1,0,0
+rule_line_user,communiktor.rule.line user,model_communiktor_rule_line,base.group_user,1,0,0,0
+rule_line_admin,communiktor.rule.line admin,model_communiktor_rule_line,base.group_system,1,1,1,1
+rule_value_user,communiktor.rule.value user,model_communiktor_rule_value,base.group_user,1,0,0,0
+rule_value_admin,communiktor.rule.value admin,model_communiktor_rule_value,base.group_system,1,1,1,1
+log_invoicing,communiktor.log invoicing,model_communiktor_log,account.group_account_invoice,1,0,0,0
+log_admin,communiktor.log admin,model_communiktor_log,base.group_system,1,0,0,1
+link_user,communiktor.link user,model_communiktor_link,base.group_user,1,0,0,0
+send_user,communiktor.send user,model_communiktor_send,base.group_user,1,1,1,1

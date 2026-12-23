@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="rule_invoice" model="communiktor.rule">
+        <field name="name">New invoice</field>
+        <field name="event">invoice</field>
+        <field name="sequence">10</field>
+        <field name="pdf" eval="True"/>
+        <field name="text">Hello {customer}, here is your invoice {number} of {total}, to pay by {due_date}.
+Pay with mobile money: {payment_link}
+Thank you! {company}</field>
+    </record>
+    <record id="rule_reminder" model="communiktor.rule">
+        <field name="name">Late invoice</field>
+        <field name="event">reminder</field>
+        <field name="sequence">20</field>
+        <field name="pdf" eval="True"/>
+        <field name="text">Hello {customer}, unless we are mistaken, invoice {number} was due on {due_date} and {due} is still to pay.
+Pay with mobile money: {payment_link}
+If it is already done, please ignore this message. {company}</field>
+    </record>
+    <record id="rule_paid" model="communiktor.rule">
+        <field name="name">Invoice paid</field>
+        <field name="event">paid</field>
+        <field name="sequence">30</field>
+        <field name="text">Hello {customer}, we received your payment of invoice {number}. Thank you! {company}</field>
+    </record>
+</odoo>

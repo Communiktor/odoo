@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.communiktor</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_cancel'][last()]" position="before">
+                <button name="action_communiktor" type="object" string="WhatsApp" invisible="state == 'cancel' or not id"/>
+            </xpath>
+            <xpath expr="//group[@name='order_details']" position="inside">
+                <field name="communiktor_status" invisible="not communiktor_status"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

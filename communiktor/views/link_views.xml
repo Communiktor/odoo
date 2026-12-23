@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="link_list" model="ir.ui.view">
+        <field name="name">communiktor.link.list</field>
+        <field name="model">communiktor.link</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-success="paid_at">
+                <field name="create_date" string="Date" widget="datetime"/>
+                <field name="move_id"/>
+                <field name="partner_id"/>
+                <field name="amount"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="url" widget="url"/>
+                <field name="expires_at"/>
+                <field name="paid_at"/>
+                <field name="note"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="link_action" model="ir.actions.act_window">
+        <field name="name">Payment links</field>
+        <field name="res_model">communiktor.link</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No payment link yet</p>
+            <p>The word {payment_link} in a message becomes a link the customer pays with mobile money.</p>
+        </field>
+    </record>
+</odoo>

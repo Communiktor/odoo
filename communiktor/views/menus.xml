@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Communiktor" web_icon="communiktor,static/description/icon.png" sequence="60" groups="base.group_system,account.group_account_invoice"/>
+    <menuitem id="menu_logs" name="Messages" parent="menu_root" action="log_action" sequence="10"/>
+    <menuitem id="menu_links" name="Payment links" parent="menu_root" action="link_action" sequence="20"/>
+    <menuitem id="menu_rules" name="Automatic messages" parent="menu_root" action="rule_action" sequence="30" groups="base.group_system"/>
+    <menuitem id="menu_settings" name="Settings" parent="menu_root" action="settings_action" sequence="40" groups="base.group_system"/>
+</odoo>

@@ -1,0 +1,19 @@
+id,name,model_id,group_id/id,operation,domain
+number_user,communiktor.number user,communiktor.number,base.group_user,r,
+number_admin,communiktor.number admin,communiktor.number,base.group_system,crud,
+template_user,communiktor.template user,communiktor.template,base.group_user,r,
+template_admin,communiktor.template admin,communiktor.template,base.group_system,crud,
+rule_user,communiktor.rule user,communiktor.rule,base.group_user,r,
+rule_admin,communiktor.rule admin,communiktor.rule,base.group_system,ru,
+rule_line_user,communiktor.rule.line user,communiktor.rule.line,base.group_user,r,
+rule_line_admin,communiktor.rule.line admin,communiktor.rule.line,base.group_system,crud,
+rule_value_user,communiktor.rule.value user,communiktor.rule.value,base.group_user,r,
+rule_value_admin,communiktor.rule.value admin,communiktor.rule.value,base.group_system,crud,
+log_invoicing,communiktor.log invoicing,communiktor.log,account.group_account_invoice,r,
+log_admin,communiktor.log admin,communiktor.log,base.group_system,rd,
+link_user,communiktor.link user,communiktor.link,base.group_user,r,
+send_user,communiktor.send user,communiktor.send,base.group_user,crud,
+number_company_rule,WhatsApp numbers: companies of the user,communiktor.number,,crud,"[('company_id', 'in', company_ids)]"
+template_company_rule,WhatsApp templates: companies of the user,communiktor.template,,crud,"[('company_id', 'in', company_ids)]"
+log_company_rule,WhatsApp messages: companies of the user,communiktor.log,,crud,"[('company_id', 'in', company_ids)]"
+link_company_rule,Payment links: companies of the user,communiktor.link,,crud,"[('company_id', 'in', company_ids)]"

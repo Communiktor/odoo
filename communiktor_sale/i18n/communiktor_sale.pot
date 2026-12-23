@@ -1,0 +1,63 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* communiktor_sale
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 01:10+0000\n"
+"PO-Revision-Date: 2026-12-23 01:10+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: communiktor_sale
+#: model:ir.model,name:communiktor_sale.model_communiktor_rule
+msgid "Automatic WhatsApp message"
+msgstr ""
+
+#. module: communiktor_sale
+#: model:ir.model.fields,field_description:communiktor_sale.field_communiktor_rule__event
+msgid "Event"
+msgstr ""
+
+#. module: communiktor_sale
+#: model:communiktor.rule,text:communiktor_sale.rule_quotation
+msgid ""
+"Hello {customer}, here is our quotation {number} of {total}.\n"
+"It is valid until {valid_until}.\n"
+"Any question? Reply here. {company}"
+msgstr ""
+
+#. module: communiktor_sale
+#: model:communiktor.rule,text:communiktor_sale.rule_order
+msgid ""
+"Hello {customer}, your order {number} of {total} is confirmed. {company}"
+msgstr ""
+
+#. module: communiktor_sale
+#: model:communiktor.rule,name:communiktor_sale.rule_order
+#: model:ir.model.fields.selection,name:communiktor_sale.selection__communiktor_rule__event__order
+msgid "Order confirmed"
+msgstr ""
+
+#. module: communiktor_sale
+#: model:communiktor.rule,name:communiktor_sale.rule_quotation
+#: model:ir.model.fields.selection,name:communiktor_sale.selection__communiktor_rule__event__quotation
+msgid "Quotation sent"
+msgstr ""
+
+#. module: communiktor_sale
+#: model:ir.model,name:communiktor_sale.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: communiktor_sale
+#: model:ir.model.fields,field_description:communiktor_sale.field_sale_order__communiktor_status
+#: model_terms:ir.ui.view,arch_db:communiktor_sale.order_form
+msgid "WhatsApp"
+msgstr ""

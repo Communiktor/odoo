@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="settings_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.communiktor</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Communiktor" string="Communiktor" name="communiktor" logo="/communiktor/static/description/icon.png" groups="base.group_system">
+                    <block title="Communiktor account" id="communiktor_account">
+                        <setting string="API key" help="Create an API key in your Communiktor dashboard, paste it here, then connect.">
+                            <field name="communiktor_key" password="True" placeholder="API key"/>
+                            <div class="mt8">
+                                <button name="action_communiktor_sync" type="object" string="Connect" class="btn-primary" noSaveDialog="true" invisible="communiktor_account"/>
+                                <button name="action_communiktor_sync" type="object" string="Refresh" class="btn-secondary" noSaveDialog="true" invisible="not communiktor_account"/>
+                                <a href="https://communiktor.com/api-keys" target="_blank" rel="noopener" role="button" class="btn btn-link">Open the dashboard</a>
+                            </div>
+                            <div class="text-success mt8" invisible="not communiktor_account">Connected: <field name="communiktor_account" class="oe_inline"/></div>
+                            <div class="text-danger mt8" invisible="not communiktor_error"><field name="communiktor_error" class="oe_inline"/></div>
+                        </setting>
+                        <setting string="Messages leave from" help="The numbers of your Communiktor account. Refresh to see a new one.">
+                            <field name="communiktor_kind" invisible="1"/>
+                            <field name="communiktor_number_id" options="{'no_create': True, 'no_open': True}"/>
+                        </setting>
+                        <setting string="Your WhatsApp number" help="To try it: you get the message.">
+                            <field name="communiktor_phone" placeholder="+237 690 00 00 00"/>
+                            <div class="mt8"><button name="action_communiktor_test" type="object" string="Send a test message" class="btn-secondary" noSaveDialog="true"/></div>
+                        </setting>
+                        <setting string="API address" help="Leave it empty, unless Communiktor gave you another one.">
+                            <field name="communiktor_url" placeholder="https://api.communiktor.com"/>
+                        </setting>
+                    </block>
+                    <block title="Messages and payments" id="communiktor_messages">
+                        <setting string="Automatic messages" help="Choose what leaves by itself, and write your texts.">
+                            <button name="%(communiktor.rule_action)d" type="action" string="Automatic messages" class="btn-link"/>
+                        </setting>
+                        <setting string="Mobile money payment links" help="The word {payment_link} is a link the customer pays with mobile money, straight to your own account, connected once in Communiktor. The payment is then registered on the invoice.">
+                            <field name="communiktor_currency" invisible="1"/>
+                            <div class="text-warning" invisible="communiktor_currency == 'XAF'">Payment links are for invoices in CFA francs of Central Africa (XAF).</div>
+                            <label for="communiktor_journal_id" string="Journal" class="me-2"/>
+                            <field name="communiktor_journal_id" options="{'no_create': True}" placeholder="First bank journal"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+    <record id="settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'communiktor', 'bin_size': False}</field>
+    </record>
+</odoo>

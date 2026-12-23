@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The files of this folder, in the shape this version of Odoo knows. -->
+    <function model="communiktor.api" name="_load_access">
+        <value>communiktor_sale</value>
+    </function>
+</odoo>
